@@ -1,0 +1,19 @@
+{
+  "name": "nightcrawler",
+  "version": "0.1.0",
+  "description": "Engineering workflow skills: specs, tickets, test-first implementation, code review, codebase explanation (how/why/teach), blast-radius analysis, and a setup that teaches your agent harness the project's git workflow, file scope and spec cleanup.",
+  "author": {
+    "name": "André Rodrigues"
+  },
+  "homepage": "https://github.com/andreassisrg/nightcrawler",
+  "repository": "https://github.com/andreassisrg/nightcrawler",
+  "keywords": [
+    "skills",
+    "workflow",
+    "tdd",
+    "code-review",
+    "specs",
+    "tickets",
+    "git"
+  ]
+}
