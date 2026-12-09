@@ -1,18 +1,17 @@
 ---
 name: to-tickets
-description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).
-disable-model-invocation: true
+description: Break a plan, PRD, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).
 ---
 
 # To Tickets
 
-Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
+Break a plan, PRD, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
 ## Process
 
 ### 1. Gather context
 
-Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
+Work from whatever is already in the conversation context. If the user passes a reference (a PRD path, an issue number or URL) as an argument, fetch it and read its full body and comments.
 
 ### 2. Explore the codebase (optional)
 
@@ -45,7 +44,13 @@ Publish the proposed breakdown as a numbered list. For each ticket, format it as
 - **Blocked by**: which other tickets (if any) must complete first
 - **What it delivers**: the end-to-end behaviour this ticket makes work
 
-Publish the approved tickets. See `issue-tracker.md` on how to publish them.
+Publish the approved tickets, each with a status from [triage-labels.md](../../../shared/triage-labels.md). See [issue-tracker.md](../../../shared/issue-tracker.md) on how to publish them.
+
+If the feature folder has a `hotfix.md` that isn't the real fix:
+
+- The last ticket removes the hotfix, blocked by the ticket that ships the real fix.
+- Replace any `needs-triage` placeholder ticket the hotfix left for the real fix: delete it and number the new tickets from `01`.
+- Point the hotfix's **Real fix** line at the PRD, or at the first ticket when there is no PRD.
 
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
@@ -59,7 +64,7 @@ Do NOT close or modify any parent issue.
 
 **Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
 
-**Status:** see `triage-labels.md` for reference.
+**Status:** <a label from triage-labels.md>
 
 - [ ] Acceptance criterion 1
 - [ ] Acceptance criterion 2

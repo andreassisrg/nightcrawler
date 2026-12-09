@@ -1,38 +1,36 @@
 ---
 name: implement
-description: "Implement a piece of work based on a spec or set of tickets, one subagent per unit of work, test-first wherever that makes sense."
-disable-model-invocation: true
+description: "Build a feature's units against the tests tdd already wrote: the hotfix, each ready ticket, the PRD when it has no tickets, and each review file's must fix findings. One fresh subagent per unit, following the spec, the ticket and architecture.md, then marks each unit done or each finding resolved. Takes a feature folder, a PRD, tickets, a hotfix, a review folder or file. Use for /implement."
 ---
 
-You orchestrate. Subagents write the code. Don't implement anything yourself.
+# Implement
+
+You orchestrate the green half of the cycle. Subagents write the code; implement nothing yourself. `tdd` has already run: each unit carries its tests record, listing the failing tests to make pass or saying why there are none. Everything else you need is in the feature folder's files: [pipeline.md](../../../shared/pipeline.md) says how to read them.
 
 ## 1. Prepare
 
-Update the local git repository, and follow the project or repository specific git references and workflows.
+Find the feature folder from the input, check out the branch its tests records name, and update it following the project's git workflow.
 
-If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, pick the closest match and say which one you chose.
+## 2. Map the units
 
-## 2. Split into units
-
-A unit is one ticket, or one spec when no tickets exist, or one request the user made directly. Read only enough of each one to list them: path or reference, title, and the tickets that block it. Order them so every unit comes after its blockers.
+Pick the units the input covers, as pipeline.md's [Units](../../../shared/pipeline.md#units) says, and keep those with a tests record that aren't done. In a review file, keep the `must fix` findings that have a `Tests` field. Before spawning, show the map in one short list: each unit, in order, and each file you are leaving out and why (no tests record yet, for `tdd`; waiting on the user; waiting on a blocker; done).
 
 ## 3. Run one subagent per unit
 
-For each unit, in order, spawn a fresh subagent with this prompt:
+For each unit, in order, spawn a fresh subagent in the foreground with:
 
-> Read `<absolute path to this skill's folder>/worker.md` and follow it. Your unit of work: `<ticket or spec path, or the user's request verbatim>`. Agreed seams: `<from the spec, or "none">`. Earlier units changed: `<one line per earlier unit, or "nothing yet">`.
+> Read `<absolute path of this folder>/worker.md` and follow it. Your unit: `<absolute path>`<, findings `<numbers>` for a review file>. Feature folder: `<absolute path>`. Earlier units changed: `<one line each, or "nothing yet">`.
 
-Don't paste the ticket, the spec, or code into the prompt. Give the path, and the subagent reads it.
+Give paths, not the files' text: the worker reads them with a fresh context.
 
-- Run units one at a time, so no two subagents edit the same working tree. Run independent units in parallel only if each subagent gets its own isolated copy of the repo (a separate worktree), and merge them afterwards.
-- Read the subagent's report, not its diff. Don't stop to ask the user anything; the run continues on its own:
-  - **Open question**: answer it yourself from the spec, the tickets and the codebase. Pick the option that best fits them, and spawn a fresh subagent for the same unit with your decision added to the prompt. Record the decision for the final report.
-  - **`blocked` or `partial`, and you can't unblock it**: skip that unit and every unit that depends on it, and carry on with the rest.
-- When a ticket's report says `done`, set that ticket's `Status:` line to the `done` label from `to-tickets/triage-labels.md`.
-- If your environment can't spawn subagents, do each unit yourself by following [worker.md](worker.md), one unit at a time.
+- One unit at a time, so no two workers edit the same tree.
+- Read the report, not the diff, and keep going without the user:
+  - **Open question**: answer it from the documents and the code, and spawn a fresh worker for the same unit with your decision. Keep the decision for the reply.
+  - **A test looks wrong**: decide from the unit, not the code, whether the test or the code is right. If the test is wrong, spawn a fresh worker allowed to change that test, and add `- **Changed by implement:** <test>: <why>` to the unit's tests record. Never accept a test weakened only so it passes.
+  - **`blocked` or `partial` you can't unblock**: skip the unit and every unit that depends on it.
+- Check each `done` report by running the record's command yourself: it must pass. Then mark the unit: `Status: done` on a ticket, hotfix or PRD; on each finding, `Status: resolved` with `Resolution: fixed in <commit SHA>`. When a PRD's last ticket is `done` or `wontfix`, set the PRD to `done`.
+- If you can't spawn subagents, do each unit yourself by following [worker.md](worker.md).
 
 ## 4. Finish
 
-Once all units are done, run the full test suite once, then run the `code-review` skill to review the work.
-
-In the final report, give one line per unit: what was built, whether it was built test-first or how it was verified instead, and anything left open. Then list the decisions you made on the subagents' behalf, and the units you skipped with the reason each was blocked.
+Run the full test suite once. Reply with one line per unit: what was built, and the command that now passes or how it was verified. Then the decisions you made for the workers, the tests changed and why, and the units skipped or waiting, with why. End with the next step from pipeline.md, normally `code-review`.

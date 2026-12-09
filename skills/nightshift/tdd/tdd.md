@@ -1,6 +1,6 @@
 # Test-Driven Development
 
-Part of the [`implement`](SKILL.md) skill, which reads this file every time it runs.
+Shared by the [`tdd`](SKILL.md) and [`implement`](../implement/SKILL.md) skills. The loop splits the cycle in two: a `tdd` worker does the red half (steps 1–4) for a whole unit, then an `implement` worker with a fresh context does the green half (steps 5–8) against those tests.
 
 Use the red → green cycle to implement features and fix bugs through focused, meaningful tests. Tests should document expected behavior, catch regressions, and remain useful as the implementation evolves.
 
@@ -40,12 +40,11 @@ Do not default to unit tests if an integration test provides a more reliable sig
 
 ## Working in Vertical Slices
 
-Implement incrementally:
+A unit is already one vertical slice, sized for one context. Within it:
 
-- One behavior → one focused test → minimal implementation.
-- Run the test before and after the implementation.
-- Use what each cycle reveals to guide the next one.
-- Avoid writing an entire suite of speculative tests before understanding the implementation.
+- Write one focused test per behavior the unit asks for, and no more: no tests for behavior the unit doesn't mention.
+- Read the code the behavior will live in before writing its tests, so each test calls the interface the implementation will actually have.
+- The `implement` worker turns the tests green one at a time, running each before and after its change.
 
 Do not anticipate future requirements or implement unrelated behavior.
 
@@ -78,13 +77,3 @@ Prefer no new test over a bad test. If a failing-before test cannot be demonstra
 - Do not introduce speculative abstractions or additional coverage unrelated to the current change.
 - If a bug reveals a broader class of failures, first cover the specific regression, then consider additional scenarios.
 - Follow the project's existing testing conventions unless there is a concrete reason to improve them.
-
-## Final Response
-
-Report the evidence, not just the outcome:
-
-- Summarize the feature or bug fix.
-- Identify the tests added or modified.
-- Report the relevant test commands and results.
-- Mention any additional validation performed.
-- If failing-before evidence was unavailable, explain why and describe the alternative verification used.

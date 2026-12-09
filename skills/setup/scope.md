@@ -18,7 +18,7 @@ Learn which files the agent may read and change, and save it in the `scope` sect
 | `read_only` | Read freely, never change. |
 | `work_only_in` | Change files only under these paths. This is the strictest option: save it only when the user asks for it. |
 
-Paths are `.gitignore`-style patterns, relative to the project root. `.nightcrawler/` is never in scope, since nightcrawler writes its specs there.
+Paths are `.gitignore`-style patterns, relative to the project root. `.nightcrawler/` is never in scope, since nightcrawler writes its PRDs there.
 
 ## Facts
 

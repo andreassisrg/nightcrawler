@@ -1,6 +1,6 @@
 ---
 name: setup
-description: "Playbook that fits nightcrawler into a project's own agent harness (CLAUDE.md, AGENTS.md, GEMINI.md, rules folders, hooks): learns the team's git workflow and the user's file scope, writes them as instructions for the agent provider in use, gitignores .nightcrawler/, and sets up automatic cleanup of old specs. Safe to rerun: a rerun shows the saved answers and edits only what the user changes. Use for /setup, '/setup <step>', a project's first nightcrawler run, or when the user wants to change any of these settings."
+description: "Playbook that fits nightcrawler into a project's own agent harness (CLAUDE.md, AGENTS.md, GEMINI.md, rules folders, hooks): learns the team's git workflow and the user's file scope, writes them as instructions for the agent provider in use, gitignores .nightcrawler/, and sets up automatic cleanup of old PRDs. Safe to rerun: a rerun shows the saved answers and edits only what the user changes. Use for /setup, '/setup <step>', a project's first nightcrawler run, or when the user wants to change any of these settings."
 ---
 
 # Setup
@@ -11,7 +11,7 @@ A playbook. Learn how the project works, propose instructions for the user's age
 |---|---|---|---|
 | `git` | [git.md](git.md) | branching, naming, commits, pushing, team conventions | git rules for each provider |
 | `scope` | [scope.md](scope.md) | what the agent must not read, must not change, or is limited to | scope rules for each provider |
-| `cleanup` | [cleanup.md](cleanup.md) | which specs in `.nightcrawler/` are done, stale or abandoned | deletes the ones the user confirms; sets up the automatic run of the [`cleanup`](../cleanup/SKILL.md) skill |
+| `cleanup` | [cleanup.md](cleanup.md) | which PRDs in `.nightcrawler/` are done, stale or abandoned | deletes the ones the user confirms; sets up the automatic run of the [`harness-cleanup`](../nightshift/harness-cleanup/SKILL.md) skill |
 
 Where each provider keeps instructions, rules and hooks is in [providers.md](providers.md).
 
@@ -39,7 +39,7 @@ Every answer lives in `.nightcrawler/setup.json`. It is the only input to what s
 ## Run
 
 1. **Find the project.** Get the root with `git rev-parse --show-toplevel`; if that fails, the project isn't a git repo, so use the current directory.
-2. **Gitignore, without asking.** In a git repo, make sure `.nightcrawler/` is ignored: if `git check-ignore -q .nightcrawler/setup.json` fails, append `.nightcrawler/` to the root `.gitignore`, creating the file if needed. Skip this outside a git repo.
+2. **Gitignore, without asking.** In a git repo, make sure `.nightcrawler/` is ignored: if `git check-ignore -v .nightcrawler/setup.json` prints nothing, or a match from `info/exclude` (which covers only this machine), append `.nightcrawler/` to the root `.gitignore`, creating the file if needed. Skip this outside a git repo.
 3. **Load the saved answers** from `.nightcrawler/setup.json`, if it exists.
 4. **Pick the providers.**
    - First run: propose the provider you are running in, plus any other provider whose files already exist in the repo ([providers.md](providers.md) says how to spot them).
@@ -78,10 +78,10 @@ Two runs with the same answers must leave the repo the same. Check each criterio
 4. **Nothing else touched.** Content outside those owned places is never changed, including the rest of an instructions file, other hooks, and other settings.
 5. **Removal is clean.** Removing an answer or a provider removes what it rendered, and nothing more.
 6. **Drift is proposed, never applied.** If the repo has changed since the last run (new branch prefixes, new folders), propose updated answers. Never change `setup.json` without a yes.
-7. **Deleting specs needs a yes in this run.** Setup deletes spec folders only when the user confirms them by name during the run. Automatic deletion is the [`cleanup`](../cleanup/SKILL.md) skill's job, under the policy the user saved.
+7. **Deleting PRDs needs a yes in this run.** Setup deletes PRD folders only when the user confirms them by name during the run. Automatic deletion is the [`harness-cleanup`](../nightshift/harness-cleanup/SKILL.md) skill's job, under the policy the user saved.
 
 ## Rules every step follows
 
 - **Find facts yourself.** Read the repo, its git history, its existing agent instructions and its tools before asking anything. Never ask the user something you could look up.
-- **Interview in rounds**, like [`grill-me`](../grill-me/SKILL.md): number the questions, give your recommended answer for each, word each so "yes" accepts it, and wait for answers before asking questions that depend on them. On a rerun, ask only about what is changing, and offer the saved answer as the default.
+- **Interview in rounds**, like [`grill-me`](../dayshift/grill-me/SKILL.md): number the questions, give your recommended answer for each, word each so "yes" accepts it, and wait for answers before asking questions that depend on them. On a rerun, ask only about what is changing, and offer the saved answer as the default.
 - **Respect the existing instructions.** If the repo's instruction files already state a rule, adopt it as the default answer. Point out any conflict rather than writing a second, different rule.

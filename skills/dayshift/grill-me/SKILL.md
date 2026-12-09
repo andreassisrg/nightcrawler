@@ -33,4 +33,9 @@ The response must only contain rounds, and must follow the round template. Do no
 
 When a fact arrives that undermines an answered question, don't silently keep or change the answer. Put it back in the next round as a reopened question, saying what changed and giving a new recommendation.
 
-At the end, make a summary of all common understanding. Do not save this to memory, but prompt the user suggesting the `to-sepc` skill.
+At the end, make a summary of all common understanding. Do not save this to memory, but suggest the next skills, checking each on its own, so both can apply:
+
+- `to-hotfix`, when production is harmed now and the real fix can't ship in time.
+- `to-prd`, when there is code to change for good, including the real fix behind a hotfix.
+
+When both apply, suggest them both. When neither does, say no work is needed.

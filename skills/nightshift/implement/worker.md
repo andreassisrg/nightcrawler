@@ -1,14 +1,17 @@
 # Implement one unit
 
-You implement exactly one unit of work (a ticket, a spec, or a request) that the [`implement`](SKILL.md) orchestrator handed you. Stay inside it: don't start other tickets, and don't fix unrelated things you notice. List them in your report instead.
+You build one unit the [`implement`](SKILL.md) orchestrator handed you: a ticket, a hotfix, a PRD, or a review file's findings. Another agent already decided its tests and wrote them, failing, into the unit's tests record (see [pipeline.md](../../../shared/pipeline.md)). Make them pass, building what the documents ask for. Stay inside the unit: list anything else you notice in your report.
 
-1. Read your unit in full: the ticket or spec file, its comments, and the spec it belongs to if it is a ticket.
-2. Read [tdd.md](tdd.md) in full. For each behavior in the unit, decide whether TDD fits, using its "When Testing Is Impractical" section:
-   - **It fits**: follow its red → green workflow, at the agreed seams where there are any.
-   - **It doesn't fit**: use the closest practical verification it lists instead, and note why.
-3. Follow the project's git workflow and rules. Don't push.
-4. Run linting and typechecking regularly, and the single test files you touch. Leave the full suite to the orchestrator.
-5. Don't wait for answers: nobody will reply. When something is unclear, pick the option that best fits the spec and the codebase, keep going, and list the decision in your report. Report `blocked` only when no reasonable choice lets you continue.
+1. **Read the unit and its context.** The unit's file in full, with its comments, and its tests record. Then, from the feature folder: the PRD a ticket belongs to, and `architecture.md`, whose decisions you build within: the modules, interfaces and technology it chose. For a review file, each finding you were given, and the PRD, ticket or hotfix behind the change. Then every test file the record lists.
+2. **Confirm red.** Run the record's command and confirm it fails the way the record says.
+3. **Go green.** Read the green half of [tdd.md](../tdd/tdd.md) (steps 5–8 and the Guardrails). Write the least production code that turns the tests green, one test at a time, keeping existing contracts.
+   - **Hotfix**: make only what its "The change" section lists.
+   - **Review file**: make each finding's `Fix`, until its `Done when` holds.
+   - **Not tested** in the record: build it, then verify it by the method the record names.
+4. **Leave the tests as they are.** If one contradicts the unit, or can't pass with correct code, stop and report `partial` with the test and why under Open. The orchestrator decides.
+5. **Check.** Run linting and typechecking, the record's command, and the test files of the code you touched. Leave the full suite to the orchestrator.
+6. **Commit** following the project's git workflow and rules, and don't push.
+7. **Decide alone.** Nobody will answer questions. When something is unclear, pick what best fits the documents and the code, keep going, and list it under Decisions. Report `blocked` only when no reasonable choice lets you continue.
 
 ## Report
 
@@ -16,11 +19,12 @@ End with this report and nothing else. The orchestrator reads only this.
 
 ```
 Status: done | blocked | partial
-Unit: <title>
-Behaviors:
-- <behavior>: test-first (<test file>) | verified by <method>, because <why TDD didn't fit>
+Unit: <title, or file and finding numbers>
+Tests: <command>: green | still red: <which, and why>   (one line per finding for a review file)
+Not tested: <behavior>: verified by <method> | none
 Files changed: <paths>
+Commit: <SHA>
 Checks run: <commands and results>
 Decisions: <choices you made where the unit was unclear, or "none">
-Open: <blockers, unrelated issues noticed, or "none">
+Open: <blockers, wrong tests, unrelated issues noticed, or "none">
 ```
