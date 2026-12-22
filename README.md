@@ -1,84 +1,104 @@
 # Nightcrawler
 
-Engineering workflows for Claude Code and Codex. Dayshift investigates, interviews
-and prepares the execution; Nightshift implements, verifies, reviews, recovers and
-delivers under the agreed authority. Setup fills gaps in the user's existing
-harness. Individual explanation and editing skills are available across both turns.
+Plan with your agent, then let it implement, test, review and deliver within the
+scope you approve. Works with Claude Code and Codex.
 
-Use `/nightcrawler:nightcrawler-mode` or an individual skill. Skills live directly
-under `skills/<name>/`; [the registry](skills/registry.json) describes responsibility
-and invocation. Old renamed commands have small compatibility redirects.
+## Install
 
-Trust model judgment; keep deterministic machinery for persistent ownership,
-checkpoints, authorized effects and recovery. See [autonomy](shared/autonomy.md).
+Requires Git, Bash, Python 3.9+ and an authenticated Claude Code or Codex CLI.
+Supports macOS and Linux; use WSL on Windows. No Python packages are needed.
 
-## Prepare and execute
-
-Keep requirements/scenarios/shared decisions in the PRD, small work checkpoints in
-tickets, and the execution agreement in `run.json`. Parallel execution is the
-default where isolation is available. Models are discovered/selected internally.
-Dayshift verifies capabilities and confirms delivery/reviews before authorization.
-
-Requires Python 3.9+, Bash and Git on macOS/Linux (Windows via WSL). No Python
-packages are needed. Resolve commands through the installed plugin's absolute
-path when working on another repository.
+Clone the full repository so skills can access its shared files and tools:
 
 ```sh
-python3 -B tools/statecheck.py run /absolute/work
-python3 -B tools/nightcrawler.py discover /absolute/work
-python3 -B tools/nightcrawler.py check /absolute/work
-python3 -B tools/statecheck.py fingerprint /absolute/work
-# Record actual user approval of the displayed agreement before execution.
-python3 -B tools/nightcrawler.py run /absolute/work
-python3 -B tools/nightcrawler.py status /absolute/work
-python3 -B tools/nightcrawler.py pause /absolute/work
-python3 -B tools/nightcrawler.py resume /absolute/work
-python3 -B tools/nightcrawler.py cancel /absolute/work
+git clone https://github.com/andreassisrg/nightcrawler.git "$HOME/.local/share/nightcrawler"
 ```
 
-See the [execution contract](shared/execution-contract.md), [planning](shared/planning.md)
-and [artifact templates](shared/issue-tracker.md). Fingerprints and structural
-readiness never grant authority or prove that claimed checks really executed.
-Fixture authorizations/evidence are synthetic examples, not live execution inputs.
-The schema checker supports only its explicit bundled keyword subset.
+### Claude Code
 
-## Review, deliver and observe
-
-Independent final reviews validate the complete PRD and selected review axes;
-necessary corrections return through linked tickets. Third-party PR review is a
-separate workflow and never implements changes. Reports are short, with concrete
-changed-line references. Local versus published reporting is explicit.
-
-GitHub/GitLab adapters use `gh`/`glab` authentication and support private hosts.
-Local/Git/PR destinations have built-in operations. Deployment, release, package
-publication and custom destinations use the project's prepared command graph,
-completion checks and reconciliation. See [delivery](shared/delivery.md).
-
-The foreground runner can wait while its process remains alive. Continuity beyond
-a session requires an actual native/background scheduler. `tick` respects explicit
-pause/cancel. An optional [OS crontab adapter](tools/scheduler.py) is available;
-it installs nothing until invoked under authorization and creates no daemon.
-
-[Feedback skills](shared/feedback.md) share deduplication and authorized correction
-handoff. Recurring scans start disabled. Harness feedback modifies the user's
-harness, never plugin internals. Cleanup preserves unique/unintegrated work and
-keeps unresolved obligations visible. Retention defaults to 30 days after closure.
-
-## Verify and install
+From the project you want to work on, start Claude with the plugin loaded:
 
 ```sh
-bash scripts/evaluate.sh
-# Optional native packaging check, no model call:
-bash scripts/evaluate.sh --host
+claude --plugin-dir "$HOME/.local/share/nightcrawler"
 ```
 
-Default tests need no credentials, network or paid models. They use simulated
-native/provider APIs and actual temporary Git repositories/processes. Live models,
-providers, OS schedules and project deployments require the final separate pilot.
-Do not interpret offline success as live interoperability certification.
+Use this flag each time you start a session with Nightcrawler.
+[Claude Code loading guide](https://code.claude.com/docs/en/plugins/create)
 
-[Claude manifest](.claude-plugin/plugin.json) and [Codex manifest](.codex-plugin/plugin.json)
-expose the same skills. For checkout-based Codex discovery, link/copy individual
-skill directories into `.agents/skills/` when needed by that harness version.
-Native host policy/permissions remain authoritative; the plugin is not an OS
-sandbox or secret manager.
+### Codex
+
+Link the skills into your personal skills directory:
+
+```sh
+mkdir -p "$HOME/.agents/skills"
+for skill in "$HOME/.local/share/nightcrawler/skills/"*/; do
+  ln -s "${skill%/}" "$HOME/.agents/skills/nightcrawler-$(basename "$skill")"
+done
+```
+
+Start a new Codex session in your project. Select `nightcrawler-mode` with
+`/skills` or the `$` picker. [Codex skills guide](https://learn.chatgpt.com/docs/build-skills)
+
+## Setup and use
+
+In Claude Code, invoke `/nightcrawler:nightcrawler-mode`. In Codex, select
+`nightcrawler-mode`. Then describe what you need:
+
+| Goal | Example request |
+|---|---|
+| Set up a project | “Set up Nightcrawler for this repository.” |
+| Build or fix something | “Add CSV export. Plan it with me and deliver a draft PR.” |
+| Review someone else's PR | “Review this PR without changing code. Keep the report local: URL.” |
+| Catch up | “Where did we leave off?” |
+
+The entry point routes automatically. Setup fills gaps in your existing harness
+and reuses saved answers about Git, tools, access and delivery preferences. Keep
+credentials in your existing secure authentication tools.
+
+For implementation, Nightcrawler investigates the project, maps scenarios and
+asks about decisions. Before execution, it confirms the plan, reviews and delivery
+destination. When ready, tell it:
+
+> I approve the plan and draft PR delivery. Start Nightshift.
+
+It then runs eligible tickets in parallel, tests, integrates, reviews, fixes
+necessary problems and delivers to the agreed destination. You can ask it to
+report progress, pause, resume or cancel.
+
+```mermaid
+flowchart TD
+    A[Your request] --> B[nightcrawler-mode]
+    B --> C[Setup when needed]
+    C --> D[Dayshift: investigate and plan together]
+    B --> D
+    D --> E[You approve the plan and delivery]
+    E --> F[Nightshift: parallel tickets and tests]
+    F --> G[Integrate and review the complete result]
+    G -->|Necessary fixes| F
+    G --> H[Deliver and clean temporary resources]
+    B --> I[Third-party PR: review only]
+    I --> J[Local report or authorized publication]
+    B --> K[Catch up on existing work]
+```
+
+Work is saved under the project's `.nightcrawler/` directory. Continuing after
+you close the session requires a running executor or a configured scheduler.
+
+## Uninstall
+
+**Claude Code:** start future sessions without `--plugin-dir`.
+
+**Codex:** remove only the links pointing to this checkout, then restart Codex:
+
+```sh
+for skill in "$HOME/.local/share/nightcrawler/skills/"*/; do
+  link="$HOME/.agents/skills/nightcrawler-$(basename "$skill")"
+  if [ -L "$link" ] && [ "$(readlink "$link")" = "${skill%/}" ]; then
+    unlink "$link"
+  fi
+done
+```
+
+You can then delete `$HOME/.local/share/nightcrawler`. Project records in
+`.nightcrawler/` remain. If you enabled recurring jobs, ask Nightcrawler to disable
+them before uninstalling.
