@@ -1,0 +1,23 @@
+{
+  "name": "nightcrawler",
+  "version": "0.2.0",
+  "description": "Dayshift planning and autonomous Nightshift execution, review, feedback and authorized delivery using the existing harness.",
+  "author": {
+    "name": "Andr\u00e9 Rodrigues"
+  },
+  "homepage": "https://github.com/andreassisrg/nightcrawler",
+  "repository": "https://github.com/andreassisrg/nightcrawler",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Nightcrawler",
+    "shortDescription": "Engineering workflow skills",
+    "longDescription": "Plan, implement, review, deliver, and explain software changes with a consistent engineering workflow.",
+    "developerName": "Andr\u00e9 Rodrigues",
+    "category": "Developer tools",
+    "capabilities": [
+      "Plan and implement software changes",
+      "Review code for quality and risk",
+      "Set up project agent instructions"
+    ]
+  }
+}

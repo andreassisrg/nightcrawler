@@ -1,0 +1,18 @@
+{
+  "capabilities": {
+    "repository": {
+      "command": "fixture-only capability probe",
+      "tree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "environment": "fixture",
+      "timestamp": "2026-12-16T12:00:00Z",
+      "exit_code": 0,
+      "output": "synthetic example, not an actual probe"
+    }
+  },
+  "planning": {
+    "result": "passed",
+    "reviewer_context": "synthetic-independent-context",
+    "coverage": "planning readiness only",
+    "limitations": "synthetic fixture, not an actual review"
+  }
+}

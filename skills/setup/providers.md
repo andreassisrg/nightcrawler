@@ -68,3 +68,7 @@ For Claude Code, merge the entry into `hooks.SessionStart` without touching othe
 ```
 
 Anything the command prints is added to the agent's context. A command that prints nothing costs nothing. The project root is in `$CLAUDE_PROJECT_DIR`.
+
+## Verified facilities
+
+Prefer native harness mechanisms. Configuration directories do not prove isolated workers, background continuity or a scheduler. Dayshift records actual capability checks and continuity conditions. A requested schedule is not an installed schedule; record provider task identity/result only after actual creation. When persistence is unavailable, agree that the session must remain open or provision the missing mechanism. Never ask the user to configure model availability or selection.

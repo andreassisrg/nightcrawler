@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bounded native worker report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "summary", "files", "acceptance", "decisions", "commit_message"],
+  "properties": {
+    "status": {"type": "string", "enum": ["done", "blocked", "partial"]},
+    "summary": {"type": "string", "minLength": 1},
+    "files": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "acceptance": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "decisions": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "commit_message": {"type": "string", "minLength": 1}
+  }
+}

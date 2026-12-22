@@ -1,0 +1,87 @@
+{
+  "type": "object",
+  "properties": {
+    "result": {"type": "string", "enum": ["passed", "failed", "not-applicable"]},
+    "summary": {"type": "string", "minLength": 1},
+    "approvable": {"type": "boolean"},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "line": {"type": "integer", "minimum": 1},
+          "title": {"type": "string", "minLength": 1},
+          "explanation": {"type": "string", "minLength": 1},
+          "evidence": {"type": "string", "minLength": 1},
+          "required": {"type": "boolean"},
+          "ticket": {"type": "string"}
+        },
+        "required": ["id", "path", "line", "title", "explanation", "evidence", "required", "ticket"],
+        "additionalProperties": false
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "result": {"type": "string", "enum": ["verified", "failed", "not-verified", "excluded"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "required": ["id", "result", "evidence"],
+        "additionalProperties": false
+      }
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "parent": {"type": "string", "minLength": 1},
+          "ticket": {"type": "string", "minLength": 1},
+          "rationale": {"type": "string", "minLength": 1}
+        },
+        "required": ["parent", "ticket", "rationale"],
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "body": {"type": "string", "minLength": 1},
+          "resolve": {"type": "boolean"}
+        },
+        "required": ["id", "body", "resolve"],
+        "additionalProperties": false
+      }
+    },
+    "requested_network": {"type": "string", "enum": ["unchanged", "restricted", "allowed"]},
+    "additional_axes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["behavior", "implementation", "security", "performance", "qa", "accessibility"]
+      }
+    },
+    "disputed_findings": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  },
+  "required": [
+    "result",
+    "summary",
+    "approvable",
+    "findings",
+    "scenarios",
+    "corrections",
+    "responses",
+    "requested_network",
+    "additional_axes",
+    "disputed_findings"
+  ],
+  "additionalProperties": false
+}
