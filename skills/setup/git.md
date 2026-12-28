@@ -1,8 +1,7 @@
 # Git and delivery conventions
 
 Read existing harness rules, remotes, branch protection, recent commits and the
-project's CI/release instructions. Reuse saved `.nightcrawler/setup.json.git`
-answers. Resolve unknown preferences through [Setup](SKILL.md); ask only about gaps.
+project's CI/release instructions. Reuse saved Nightcrawler Setup answers. Resolve unknown preferences through [Setup](SKILL.md); ask only about gaps.
 
 Record the conventions that matter to this project: base/protected branches,
 branch and commit naming, allowed push/force-push operations, PR targets,

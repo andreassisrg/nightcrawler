@@ -16,10 +16,10 @@ become tickets. A failed query is an operational failure, never “no errors”.
 
 Keep a short report with minimal sanitized evidence, impact and the next useful
 diagnostic boundary. Use why/unslop when helpful. Each explanation takes at most
-two or three short lines. Index stable findings through `tools/feedback.py ingest`.
+two or three short lines. Use stable findings in the existing report or issue tracker.
 
 Default to reporting. Under an actual standing correction policy, investigate,
 prepare small tickets and verify readiness independently, then hand them to the
-common coordinator through `tools/feedback.py handoff`. Do not implement directly
+native ticket workflow described in [execution-contract.md](../../shared/execution-contract.md). Do not implement directly
 in a reporting pass or expand product scope/authority. Recurring scans use a real
 configured scheduler and remain disabled until enabled explicitly.

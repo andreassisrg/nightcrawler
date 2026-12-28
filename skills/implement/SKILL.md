@@ -1,16 +1,40 @@
 ---
 name: implement
-description: "Implement executable vertical tickets against their verification record, preserve shared contracts, and prepare verified integration. Uses supported isolated workers and records actual progress. Use for /implement."
+description: "Implement prepared tickets continuously with native workers, parallel worktrees, verified integration and independent final review. Resume existing work without discarding progress."
 ---
 
 # Implement
 
-Implement prepared executable tickets against their recorded verification. Follow [execution-contract.md](../../shared/execution-contract.md). An accepted legacy feedback fix must become a linked version 1 ticket before a new contracted execution; do not silently grant report findings implementation authority.
+Own execution through the [native workflow](../../shared/execution-contract.md).
+Read the approved agreement, PRD and ticket graph. With no prepared work, use
+[to-tickets](../to-tickets/SKILL.md); resolve only genuinely missing planning or authority.
 
-Read ticket acceptance, scenarios, shared decisions, blockers and red record. Assign supported fresh workers using [worker.md](worker.md) with relevant paths and isolated workspaces. Prefer parallel frontier work; serialize only where requested or isolation is unavailable and record the limitation. Never assign two writers to one workspace or silently substitute the coordinator for an independent context.
+Use fresh native implementers, each assigned [worker.md](worker.md), one eligible
+ticket, relevant decision pointers and an isolated worktree based on the integration
+branch. Prefer parallel frontier work and background native tasks. Reuse existing
+owned worktrees with unfinished work. Choose available models internally and keep
+contexts small. Honor opt-outs and actual isolation limits.
+Keep this division for follow-up requests too: the main agent investigates,
+coordinates and integrates; fresh workers implement corrections and scope additions.
+If delegation cannot run, report that limitation instead of silently bypassing it.
 
-Workers may adapt technical approaches within approved behavior, public contracts, scope, security and limits. A suspect test is judged against requirements, never weakened for a passing result. Record justified test corrections and their verification.
+The implementer uses `tdd`, implements, verifies acceptance and updates its own
+ticket. The main agent owns integration and `run.md`; reviewers own their axis
+artifacts. No two concurrent writers share a worktree or ticket. Start newly
+unblocked tickets as soon as integrated dependencies permit.
 
-Verify actual command results, all acceptance criteria and non-test checks. Passing tests alone are insufficient. Review the ticket proportionally to risk, then integrate and perform necessary integration checks before marking done and releasing dependents. Preserve partial checkpoints and let independent work continue. Run broader integration/full-PRD validation at appropriate boundaries rather than repeating every review for every ticket.
+Integrate completed candidates serially with Git, resolving conflicts in context
+and checking affected interactions. Mark done only after verification/integration.
+Per-ticket review is proportional; final independent selected reviews validate the
+complete PRD. Necessary corrections return as linked tickets in the same run.
+Later approved scope additions still need the applicable agreed final reviews;
+an earlier version's review does not automatically cover the new implementation.
 
-Record resources/cleanup and code references; only an actual coordinator/harness mechanism can provide automatic continuation. Reply with a brief view derived from ticket checkpoints, not a second persistent status report.
+Correct faulty tests against requirements and explain why. Preserve meaningful
+coverage and original red evidence; never freeze a bad assertion merely because it
+was written first. Diagnose infrastructure/quota separately from code problems.
+Recover within limits and let unrelated tickets continue. Keep partial progress.
+
+When all work and final reviews pass, continue to [deliver](../deliver/SKILL.md)
+without another routine approval. Finish owned resource cleanup and report the
+actual result. Never replace native agents with a nested CLI supervisor.

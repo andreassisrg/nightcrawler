@@ -1,37 +1,35 @@
 # Feedback
 
-The native skills diagnose; `tools/feedback.py` owns deduplication and handoff.
-Keep check-errors, harness-feedback and codebase-feedback domain briefs separate.
-Default to a report; automatic correction requires an existing standing policy
-with scope, allowed sinks, limits and a real authorization reference. Scheduled
-feedback starts disabled. Source-query failure never becomes an empty success.
+Keep check-errors, harness-feedback and codebase-feedback as domain-specific
+skills. Use native tools and only sources/history permitted by the existing
+harness. Default to a short report; automatic correction needs an actual standing
+policy covering scope, destination and limits. Recurring scans start disabled.
 
-Use `nightcrawler.py feedback-tick <project>` from the prepared native scheduler
-or optional OS adapter. Saved `.nightcrawler/setup.json` `feedback.<skill>` entries
-contain `enabled`, `authorization`, `harness`, `interval_minutes`, `mode`
-(`report`/`fix`), `scope`, `allowed_sinks`, optional measurable limits and existing
-source references. Model choice remains internal. No new source trust list.
+Keep a stable report or use the project's issue tracker. Findings identify the
+source, environment, evidence and impact. Update existing findings instead of
+creating duplicates; link a recurrence to its previous resolution. A source-query
+failure is not a clean scan and must not advance the last successful checkpoint.
+Retain the last useful result and explain the failure.
 
-Findings identify a stable `key`, `source`, `environment`, short `summary` and
-sanitized `evidence`. Repeated observations update the same issue; recurrence
-following resolution creates a linked new correction round. Native skills may
-prepare ready correction runs, but the common coordinator performs implementation,
-verification and delivery. Confirmations cite the actual standing policy, not an
-invented interview. Product questions beyond its scope remain exceptional blockers.
+Authorized corrections become small tickets executed through the same native
+workflow as other work. Reference the standing approval rather than inventing an
+interview. Continue autonomously inside that scope; genuine new product/authority
+choices remain exceptional blockers. A report-only pass never grants fix authority.
 
-Use only capabilities and history allowed by the existing harness. History is
-relevant by default unless explicitly opted out. Diagnose only useful, evidenced
-problems; a clean scan is valid. Incremental codebase scans begin after an initial
-baseline; perform full scans when requested/configured or justified by impact.
+Use relevant history unless opted out. After an initial codebase baseline, prefer
+incremental scans; do full scans when requested or justified. A clean report is
+valid. Leave related code cleaner through cohesive improvements without turning
+maintenance into a speculative backlog.
 
-Harness feedback may modify only the user's harness. Never alter Nightcrawler or
-another plugin's internals/configuration; adding/removing plugins can be proposed
-or performed under existing policy and permitted sources. Defer disruptive shared
-harness changes until active executions reach safe points. User revocations apply
-immediately. Validate changes and reverse only owned changes when validation fails.
+Harness feedback changes only the user's harness. It never edits plugin internals
+or plugin configuration. Adding/removing plugins follows existing policy and
+permitted sources. Defer disruptive shared harness changes until dependent work
+reaches a safe point; honor immediate user revocations.
 
-Retain metadata and the minimum sanitized failure excerpts. Default retention is
-30 days after closure, subordinate to existing policy. `nightcrawler.py prune
-<project>` previews eligible records; `--apply` removes only closed owned records
-and matching evidence refs. Never remove active work, unshipped results, uncertain
-operations, pending cleanup, user artifacts or delivery branches.
+Scheduling uses an actual native/provider facility and a recorded task identity,
+frequency and report/fix mode. Setup saves reusable answers, not a model catalog
+or another plugin-source trust list. No feedback daemon/index database is needed.
+
+Keep minimum sanitized evidence. Apply the agreed retention policy, defaulting to
+30 days after closure when adopted. Preview candidates and preserve active work,
+unshipped results, uncertain operations, pending cleanup and user-owned branches.

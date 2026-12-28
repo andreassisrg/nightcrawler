@@ -1,33 +1,28 @@
-# Review artifact
+# Review report
 
-Keep each explanation to 2–3 short lines and cite exact file/lines in the reviewed version. A required finding needs a demonstrated defect, violated requirement or concrete risk; optional improvements do not block or automatically create correction work. No findings is a valid result.
+Keep findings short and cite exact lines in the reviewed version. The main agent
+consolidates the selected axes; an individual reviewer can return this format
+through its native task result. Use an axis file only when useful.
 
 ```markdown
-# <Axis> review: <work>
+# Review: <work or PR>
 
-## Context
-
-- Change: <PR URL or local change>.
-- Base: <resolved base identity>.
-- Reviewed code: <full head SHA or exact working-tree snapshot identity>.
-- Reviewer context: <independent context reference or explicit limitation>.
-- Checked against: <requirements/scenarios and project rules; state missing specifications>.
-- Coverage: <what was actually inspected or run and limitations>.
+- Reviewed: <repository, base and full head SHA/local snapshot>.
+- Coverage: <axes, requirements, actual checks and limitations>.
+- Reviewers: <native context references or independence limitation>.
+- Final applicability: <final code identity; affected conclusions rechecked and why others still apply>.
 
 ## Findings
 
-### <Stable ID> — <Problem>
-
-<Trigger, observed problem and consequence in 2–3 short lines.>
-
-- Where: <file:lines, with a PR diff link when available>.
-- Evidence: <brief example or evidence reference>.
-- Required result: <observable condition; cite the violated requirement where applicable>.
-- Status: <open | resolved>.
-- Correction ticket: <reference when authorized correction work exists; otherwise omit>.
-- Resolution: <result and evidence; only when resolved>.
+### <Stable ID> — <Defect>
+<Trigger, demonstrated problem and consequence in 2–3 short lines.>
+- Where: <file:lines or PR diff link>.
+- Evidence: <short reproduction/example or reference>.
+- Status: <open | resolved | accepted; resolution evidence or actual acceptance decision reference>.
 ```
 
-With no necessary findings, write `No problems found.` under Findings. Optional suggestions belong in a separate section only when requested and do not affect completion. Preserve B/I/S/P/Q/A identifiers and C for external feedback. Reopen a resolved ID only with new evidence of persistence/recurrence. A worker cannot resolve a finding just by claiming its own implementation is correct; verify the required result.
-
-Resolved findings retain their history and evidence. Execution decisions requiring authority outside the agreement are exceptional blockers in the run/ticket, not routine questions appended to every review. Legacy `must fix`, `requires input`, `resolved`, `Tests` and `Resolution` fields remain readable during explicit migration; new correction execution uses tickets instead of duplicate embedded test/checkpoint state.
+With no necessary findings write `No problems found.` No speculative backlog is
+required. Optional suggestions appear only when requested and do not block delivery.
+Preserve B/I/S/P/Q/A IDs and C for external feedback. Verify a resolution instead
+of accepting an implementer's claim. Keep old formats readable; no schema migration
+or duplicate test/checkpoint record is required.

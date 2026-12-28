@@ -1,148 +1,119 @@
-# Execution contract — version 1
+# Execution agreement and native orchestration
 
-Nightcrawler complements the user's harness. Follow [autonomy.md](autonomy.md):
-trust model judgment, keep instructions focused and add deterministic machinery
-only for concrete reliability needs. Setup holds reusable conventions and secure
-capability references, never credentials or model inventories.
+The agent receiving `nightcrawler-mode` owns the workflow in the current harness.
+Use native workers, tasks, worktrees and background/wake facilities. Do not launch
+nested Claude/Codex CLIs or rebuild a worker supervisor to invoke skills. Read the
+selected skill directly when the harness cannot invoke it by name.
 
-## Ownership and handoff
+## Handoff
 
-The PRD owns requirements, scenarios and shared decisions. Tickets own their work
-and checkpoints. `run.json` owns the agreement, authorization and coordination;
-it does not mirror ticket state. Use [issue-tracker.md](issue-tracker.md).
+Dayshift maps scenarios, resolves shared decisions, prepares small tickets and
+checks the tools/access needed for this work. Confirm delivery and reviews in
+`grill-me`, reusing Setup. Present the complete agreement once. The user's approval
+covers its routine implementation, tests, corrections and delivery operations;
+new approval is needed only for a material change outside that agreement.
 
-Dayshift investigates relevant scenarios comprehensively, plans small vertical
-tickets with genuine dependencies, verifies capabilities and actual continuity,
-and confirms delivery/reviews even when Setup already specifies defaults. One
-independent planning review targets gaps without doing the implementation early.
-Readiness and user authorization are separate. Nightshift consumes that preparation;
-it does not repeat the full capability preflight.
-
-Use the installed plugin's absolute tools paths:
-
-```sh
-python3 -B tools/statecheck.py run <work>
-python3 -B tools/nightcrawler.py discover <work>
-python3 -B tools/nightcrawler.py check <work>
-python3 -B tools/statecheck.py fingerprint <work>
-```
-
-The read-only checker verifies structure/references, not semantic completeness,
-real credentials, claimed model quality or actual external delivery. Discovery
-makes one bounded local catalog attempt per execution; unavailable catalogs mean
-the native default. Dayshift can record discovered models in an internally chosen
-order, never asking the user to manage model IDs. Preserve the discovery result
-as evidence. A hard financial limit requires actual enforcement; advisory cost
-estimates are explicitly labeled and still have real execution/recovery limits.
-
-Fingerprinting prints agreement/planning digests and baseline files; it does not
-approve anything. Record `authorization` only after the displayed agreement was
-approved, with the real approving reference and time. For standing authorized
-feedback, cite that actual policy rather than inventing a user interview.
-
-Planning content covers PRD/architecture bytes and ticket Delivery, Context,
-Acceptance (checkbox state ignored), Planned verification and incident-specific
-sections. Checkpoints, results and execution decisions are mutable progress.
-Consequential permitted adaptations reference rationale/evidence. Derived fixes
-reference an approved parent; changes outside behavior, scope, authority or limits
-require a revised agreement. Preserve original requirements and approval history.
-
-## Record and runtime
-
-[run.schema.json](../schemas/run.schema.json) defines the record. Optional blocks
-are used only when needed: provider, review, wake, assignments, resources,
-validation, delivery, adaptations, control and automation. Automation contains
-versioned runtime receipts and effect/review identities, not another policy engine
-or generic event database. Unsupported contract/runtime versions fail explicitly;
-compatible optional additions preserve existing checkpoints.
-
-For implementation, execution identifies the absolute repository, base commit,
-prepared native harness (`claude`/`codex`), parallel preference and limits. Prepare
-recorded evidence of that native capability. The default executor uses isolated
-parallel ticket workspaces, serialized integration and fresh worker contexts.
-Multiple independent runs can share a repository; each run and ticket has one
-owner. Target publication still needs native/CAS protection against races.
-
-```sh
-python3 -B tools/nightcrawler.py run <work>
-python3 -B tools/nightcrawler.py status <work>
-python3 -B tools/nightcrawler.py pause <work>
-python3 -B tools/nightcrawler.py resume <work>
-python3 -B tools/nightcrawler.py cancel <work>
-python3 -B tools/nightcrawler.py tick <work>
-```
-
-`run`/`resume` drive tickets through final review, necessary corrections and the
-requested delivery. `tick` reactivates authorized work and respects explicit
-pause/cancel. The internal ticket coordinator can also be used independently and
-ends at `validation-pending`; that is a checkpoint, never delivery.
-
-Workers own isolated code edits; the supervisor/coordinator owns canonical tickets,
-commits, checks and integration. Workers cannot grant capabilities or approve their
-own validation. Native permissions remain binding; no bypass flags. The core is
-not an OS sandbox, credential broker, model provider or daemon.
-
-### Ticket execution
-
-```text
-ready ticket → red tests → implementation → verification and integration
-all required tickets → final review → necessary corrections → agreed delivery
-```
-
-The frontier contains prepared tickets whose dependencies are done and integrated;
-a commit alone does not release dependents. A blocked unit stops only its dependent
-fronts. See [ticket checkpoints](issue-tracker.md#ticket-checkpoints).
-
-### Verification planned fields
+Save the agreement and useful resume context in `run.md`. Link the PRD/tickets
+rather than duplicating them. A small run note can contain:
 
 ```markdown
-- Command: npm test -- labels
-- Red contains: expected label behavior
-- Test paths: tests/labels/**, src/**/*.test.ts
-- Check: npm run lint
+# <Work>
+
+## Agreement
+- Plan: <PRD or self-contained ticket>.
+- Scope and delegation: <boundaries and consequential choices>.
+- Delivery: <destination, repositories/branches/environments and conditions>.
+- Reviews: <selected axes; distinguish mandatory from adaptable>.
+- Verification and capabilities: <commands, environments and access references>.
+- Limits and recovery: <agreed limits; native enforcement where available>.
+- Continuity: <actual mechanism/task identity, or session-open>.
+- Approved: <real user/context reference; pending until given>.
+
+## Checkpoint
+<Current phase, active native task references, integration branch, next action,
+external waits and exceptional blockers. Ticket status stays in the tickets.>
+
+## Resources
+<Only when needed: owned worktree/process/container, owner, cleanup method and state.>
 ```
 
-Commands are argv, not shell text; use a project script for pipelines. Record the
-intended red failure and preserve those tests during implementation. An unsuitable
-red test uses `Red required: no` with an explicit `Red reason`, plus alternative
-acceptance verification. No dummy check substitutes for meaningful evidence.
+No schema or fingerprint ceremony is required. Record facts, not placeholders or
+credential values. Model availability/selection is handled internally through the
+harness; use offered models suited to the ticket and its context, without asking
+the user to maintain a catalog or guessing unavailable model IDs.
 
-Final review uses independent native contexts and existing specialized skills.
-It checks the complete PRD scenario map and applicable selected axes. Required
-failed/unverified scenarios block implementation delivery. A clean review is valid;
-correction loops are bounded and evidenced. See [review-process.md](review-process.md).
+## Execute continuously
 
-Review-only runs have a pinned base/head and explicit local/publication choice,
-without implementation tickets. They may finish with useful findings; delivering
-a report does not assert the PR is defect-free. Running third-party checks requires
-the Dayshift-verified isolation wrapper and only authorized test environment values.
-`review.network` is easily selectable within the existing policy; `review.allow_network_change` can preauthorize the reviewer to request a relaxed test-network retry. The wrapper,
-not an environment label, must enforce the agreed isolation/network restrictions.
+1. Read the approved plan and ticket dependencies. Maintain the current frontier
+   through the harness's native task tracking and the tickets' actual checkpoints.
+2. Start fresh native workers for eligible tickets, in parallel by default. Each
+   gets its ticket, relevant shared decisions, project rules and a separate
+   worktree based on the integration branch. Reuse an existing owned worktree when
+   it contains unfinished work. Honor opt-outs and record actual capability limits.
+   Use one integration branch per affected repository and preserve the agreed
+   cross-repository delivery order.
+3. Workers implement through `tdd` and `implement`, check their behavior and update
+   their own ticket. Give workers ownership of distinct files/artifacts; the main
+   agent owns the run note and integration. One writer per worktree and ticket.
+4. Integrate verified results serially with normal Git tools. Check affected
+   interactions before marking a ticket done and releasing its dependents. Start
+   newly unblocked workers immediately; an unrelated blocked ticket need not stop
+   the others. Per-ticket review is proportional to risk.
+5. At the end, run independent selected reviews over the complete integrated PRD.
+   Necessary in-scope fixes become linked tickets and return through the same
+   loop. A clean review is valid. Recheck fixes and affected regressions.
+6. Use `deliver` to reach the agreed destination, then clean owned temporary
+   resources. Report the attained result and any remaining obligations briefly.
 
-## Persistence, recovery and closure
+The harness's native auto-approval/full-edit mode should support the approved
+Nightshift operations. Resolve that during Dayshift; do not start workers that
+cannot write, or invent per-worktree allowlists after execution begins. Respect
+managed host restrictions. No mandatory JSON worker-report format is needed.
+A worker returns its ticket/branch, checks, outcome and any real blocker.
 
-Atomic records and per-run kernel locks protect ownership. Durable intent precedes
-worker launch and external effects. Adopt surviving workers and reconcile reports,
-Git objects and operation outcomes before repetition. Capture code identity,
-commands, timestamps, exit codes and output digests. Retain only minimum sanitized
-failure excerpts; native transcripts and raw production dumps are not retained.
-Redaction is defense in depth, not permission to feed secrets into prompts.
+Tests are evidence, not immutable instructions. Correct defective assertions,
+fixtures or flaky comparisons against the approved behavior; explain the reason
+and verify the correction. Preserve the meaningful original red evidence. Never
+weaken coverage merely to turn a check green. Use independent review for judgment,
+not a parser that forbids all test changes.
 
-Register temporary resources before use. Attempt cleanup on every safe exit,
-preserving unintegrated work and unexpected commits. Keep failed cleanup visible.
-Evidence refs preserve verified Git objects; retention removes only owned matching
-refs and closed records, never user delivery branches or pending obligations.
+## Recovery, waits and control
 
-[delivery.md](delivery.md) specifies sinks, project operation graphs, PR feedback,
-waits and cancellation. [feedback.md](feedback.md) specifies recurring observations,
-standing correction authority and retention. A requested sink is successful only
-when observed, and full closure additionally requires settled waits, effects and
-cleanup. Report requested/attained destination and remaining obligations briefly.
+Use native task results and actual Git/provider state to diagnose failures.
+Distinguish a code defect from denied tools, quota, unavailable services or bad
+verification. Recover coherently within the agreement. A usage limit needs a
+capacity reset or an authorized available alternative, not repeated code-fix calls.
+Bound unproductive attempts by the agreed limits; an explicit resume permits a new
+bounded attempt without erasing failures or repeating verified work.
 
-Supported runtime platforms: macOS/Linux, Windows through WSL. Native Windows is
-outside this implementation. Offline tests use simulators and real temporary Git
-repositories/processes; they do not replace the separately authorized live pilot.
+Checkpoint after useful progress and before a pause. On resume, inspect the
+recorded worktrees, commits and external operations before continuing. Reconcile
+uncertain publication/merge/deploy outcomes before repeating them. Do not reset or
+clean away unfinished work. Pause/cancel stops new work, records what is active,
+and uses the native task controls; completed external effects are not implicitly
+rolled back.
 
-When approved task inputs include local changes, select their paths during Dayshift with `tools/snapshots.py <repository> <paths...>`. Record its base_commit, checkout_head and input_ref in the agreement. The helper preserves the user index/checkout and does not silently include unrelated untracked files. The input ref is an owned temporary resource retained until closure/retention.
+For CI or approvals, record the observed head, awaited condition and actual native
+watcher/task identity. Revalidate changed code on wake. A schedule exists only
+when the harness/provider actually created it. Session-start hooks are not timers.
+Without a persistent facility, execution lasts only while the session/background
+executor remains alive. Never promise continuation from a Markdown instruction.
 
-Native model-report schemas use strict structured-output object rules, including required control fields with neutral values. Local validation still checks semantic invariants such as distinct file identities. This follows the [Structured Outputs contract](https://developers.openai.com/api/docs/guides/structured-outputs) and the [Codex output-schema integration test](https://github.com/openai/codex/blob/main/codex-rs/exec/tests/suite/output_schema.rs). Legacy reports may default missing new controls to no-ops; missing verification facts never default to success.
+## Resume work from the former Python runtime
+
+Use the existing `run.json`, tickets, evidence and native task history as inputs;
+leave the JSON intact as historical evidence. Read its agreement and real approval,
+repository/base, integration ref, attempts, workspaces, resources and delivery state.
+Check whether recorded jobs are still active before taking ownership. Check the
+native worker/write and continuity facilities for this handoff without reopening
+settled product decisions. If an owned schedule invokes the former controller,
+retire or replace that entry through its actual scheduler before relying on wakes;
+preserve unrelated jobs.
+
+For an authorized resume, create a short `run.md` linking that record and carrying
+forward the same scope, approval, destination and outstanding resources. It becomes
+the live coordination note; ticket checkpoints remain live in their existing files.
+Reuse partial edits and verified tests in their owned worktrees, and inspect Git
+before trusting old completion claims. Obsolete runtime errors/counters do not
+require rewriting the journal or redoing Dayshift. Ask only for genuinely missing
+or changed authority. Continue through native workers, not the removed CLI.

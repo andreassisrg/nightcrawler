@@ -1,38 +1,40 @@
 # Autonomy and judgment
 
-Use the least machinery that makes the workflow reliable. Trust model reasoning
-for diagnosis, coherent implementation and local decisions. Instructions should
-supply goals, relevant context, constraints and evidence requirements rather than
-prescribe obvious reasoning. Deterministic code owns persistence, exclusive
-ownership, authorization boundaries, external effects and recovery.
+Use the least machinery that improves real work. Skills supply goals, context and
+constraints; the model judges engineering choices; the harness runs workers and
+tools. Use scripts for concrete repetitive operations, not to recreate the harness
+or encode every engineering decision as a blocking state transition.
 
-Dayshift maps relevant scenarios comprehensively, resolves shared decisions,
-verifies capabilities and confirms delivery/reviews. Keep this preparation
-focused on uncertainty; it is not an early implementation phase. Setup fills gaps
-in the user's harness and reuses answers. It neither replaces host policy nor
-asks for a model inventory or a second plugin-source trust policy.
+Dayshift investigates relevant scenarios comprehensively, resolves shared choices,
+checks capabilities and confirms delivery/reviews. Keep it focused on uncertainty,
+not an early implementation. Setup complements existing harness rules and reuses
+answers. Model selection is internal to the plugin/harness.
 
-Nightshift may adapt methods, split work, choose models and make coherent
-unforeseen decisions within approved goals, behavior, scope, constraints and
-limits. Record consequential adaptations and verify them. Ask for new authority
-only when the agreed boundaries cannot accommodate the work. Continue independent
-fronts while a dependency is blocked.
+After approval, keep moving through implementation, verification, reviews,
+corrections and delivery. Investigate facts and make coherent technical decisions
+inside the agreed outcome, scope and limits. Record consequential adaptations.
+Ask only when no permitted option resolves a genuine new product/authority issue.
+Continue independent fronts while a dependency is blocked.
 
-Leave related code cleaner when the improvement is small and does not obstruct or
-materially expand the card. Build cohesive solutions as part of the product's
-foundation; avoid accumulating exceptions around root causes. Real compatibility
-and migration constraints remain real. Temporary emergency mitigations name their
-definitive follow-up and removal condition.
+Use fresh native workers and parallel execution by default where supported and
+allowed. Honor opt-outs and describe actual capability limitations. Choose offered
+models proportionally to the work, and keep tickets small enough for their workers.
+This also applies to follow-up fixes, CI repairs and later scope additions. Their
+size alone does not justify silently taking implementation back into the main agent.
 
-No reviewer has a findings quota. Required findings need concrete evidence and
-impact. Resolve disagreement with focused independent analysis, not automatic
-obedience to the most recent reviewer. Recheck necessary fixes and affected
-regressions; bound attempts by progress and the execution budget.
+Leave related code cleaner through small cohesive improvements. Build changes as
+part of the product's foundation; respect real compatibility/migration needs.
+Do not materially expand a feature to chase unrelated cleanup. Emergency
+mitigations name their definitive follow-up and removal condition.
 
-Use relevant accessible history unless the user opts out or existing harness
-policy prohibits it. Do not copy raw private histories, secrets or production
-records into work artifacts. Native tool permissions remain authoritative.
+Reviews have no findings quota. Require evidence and impact for necessary fixes.
+Resolve disputed findings with focused independent analysis. A clean result is
+valid; avoid endless cosmetic correction loops. Check real behavior, not report
+format or test counts alone.
 
-Notify on delivery, human action needed or unrecovered failure. Routine progress,
-retries and recovered problems belong in status. Use short explanations through
-the communication skills; never make a report longer merely to appear thorough.
+Use permitted history unless opted out. Keep secrets and raw production/private
+records out of prompts and artifacts. Respect native host policy and the approved
+execution mode. Notify on delivery, human action needed or unrecovered failure;
+routine progress belongs in checkpoints. Keep explanations short.
+Use the user's language for human updates. Accepted risks remain recorded risks,
+not recurring approval requests, unless new evidence materially changes the decision.

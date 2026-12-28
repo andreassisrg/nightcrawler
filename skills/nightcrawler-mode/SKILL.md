@@ -1,40 +1,36 @@
 ---
 name: nightcrawler-mode
-description: "Route engineering requests through planning, autonomous execution, independent PR review, feedback, Setup or explanation using existing Nightcrawler skills."
+description: "Route engineering requests into planning, autonomous implementation, independent PR review, setup, feedback or catch-up using native harness workers."
 ---
 
 # Nightcrawler
 
-Identify the requested outcome, existing harness policy, saved Setup and relevant
-work. Read only the selected skills from [registry.json](../registry.json).
-Follow [autonomy](../../shared/autonomy.md), [work artifacts](../../shared/issue-tracker.md)
-and [execution contract](../../shared/execution-contract.md).
+Own the workflow in this conversation. Read relevant project/harness rules, saved
+Setup and existing work. Load only the skills needed for the requested outcome.
+Follow [autonomy](../../shared/autonomy.md) and [native orchestration](../../shared/execution-contract.md).
 
-| Intent | Route |
+| Request | Route |
 |---|---|
-| Missing reusable guardrails/capabilities | setup |
-| Feature/definitive fix | grill-me, then to-prd/to-tickets as warranted |
-| Urgent temporary mitigation | to-hotfix |
-| Shared design/impact questions | blast-radius, architect, codebase-design as needed |
-| Third-party PR review | code-review and applicable axes, review-only |
-| Authorized execution | common coordinator `run`/`resume` |
-| Existing work/status | catch-up and actual run/ticket records |
-| Operational or maintenance feedback | check-errors, harness-feedback, codebase-feedback |
-| Cleanup/retention | cleanup |
+| Missing reusable setup | [setup](../setup/SKILL.md), then continue the original request |
+| Feature or definitive fix | [grill-me](../grill-me/SKILL.md), then [to-prd](../to-prd/SKILL.md)/[to-tickets](../to-tickets/SKILL.md) as warranted |
+| Urgent temporary mitigation | [to-hotfix](../to-hotfix/SKILL.md) |
+| Shared design/impact | [blast-radius](../blast-radius/SKILL.md), [architect](../architect/SKILL.md), [codebase-design](../codebase-design/SKILL.md) as needed |
+| Approved implementation or resume | [implement](../implement/SKILL.md), then selected reviews and [deliver](../deliver/SKILL.md) |
+| Someone else's PR | [code-review](../code-review/SKILL.md) and applicable axes, review-only |
+| Progress/context | [catch-up](../catch-up/SKILL.md), read-only |
+| PR follow-up | [pr-feedback](../pr-feedback/SKILL.md) |
+| Operational/maintenance feedback | [check-errors](../check-errors/SKILL.md), [harness-feedback](../harness-feedback/SKILL.md), [codebase-feedback](../codebase-feedback/SKILL.md) |
+| Cleanup | [cleanup](../cleanup/SKILL.md) |
 | Explanation/editing | how, why, teach, restate, unslop |
 
-Dayshift investigates scenarios comprehensively, resolves shared decisions,
-verifies needed capabilities/continuity and confirms delivery/reviews in grill-me.
-Use `check`, `discover` once, and the structural checker before presenting the
-agreement. Record real approval only after it is given; fingerprints never approve.
+After execution is approved, run the workflow continuously through native agents,
+tools and task tracking. Do not stop to ask the user to invoke each next skill.
+Use worktrees for independent writers, integrate serially and release dependencies
+from verified results. Finish with the agreed reviews, necessary fixes, delivery
+and cleanup. Prefer useful checkpoints over procedural status chatter.
 
-Nightshift consumes that preparation and executes continuously within its
-boundaries. Use the installed plugin's absolute `tools/nightcrawler.py` path.
-`run`/`resume` connects tickets, independent final review, bounded corrections and
-[delivery](../../shared/delivery.md). Models adapt internally; user model inventories
-are unnecessary. Actual native permissions and schedulers remain authoritative.
-
-For review-only, pin the target and establish local versus published report.
-Never implement fixes. Without requirements, limit product-conformance claims.
-A clean short report is a valid result. Treat legacy records as migration inputs,
-preserve their history and resolve missing authority/evidence during Dayshift.
+For an existing Python-runtime run, read its `run.json` and reuse its approval,
+verified work and owned worktrees through the documented legacy handoff. Do not
+invoke the old controller, reset the checkout or ask for the same agreement again.
+For review-only work, establish the pinned target and local versus published report;
+never implement fixes. Existing requirements limit product-conformance claims.

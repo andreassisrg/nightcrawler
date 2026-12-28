@@ -17,11 +17,11 @@ create another source trust list.
 
 Propose the smallest coherent change with evidence, expected behavior and a
 verification method. Preserve unrelated configuration. Apply through authorized
-correction tickets and the common coordinator, using reversible changes and
+correction tickets and the native ticket workflow, using reversible changes and
 validation. Revert only owned changes when verification fails. Defer disruptive
 shared capability changes while executions depend on them; user restrictions and
 revocations take effect immediately.
 
 Use a short report by default. Automatic correction and scheduling need actual
-standing authorization. Reuse the common feedback index for deduplication and
+standing authorization. Reuse existing reports/issues for deduplication and
 recurrence, and communication skills for concise explanations.

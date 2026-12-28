@@ -1,19 +1,20 @@
 ---
 name: deliver
-description: "Execute the agreed delivery destination, reconcile external effects and report delivery separately from pending cleanup."
+description: "Deliver verified work to the agreed destination using native Git/provider tools and the project's pipelines, then reconcile cleanup."
 ---
 
 # Deliver
 
-Read the run agreement and [delivery contract](../../shared/delivery.md). Reuse the
-existing project tools and provider authentication. Prepare missing delivery
-facts during Dayshift; do not invent authority or a deployment mechanism.
+Read the approved run note and [delivery guidance](../../shared/delivery.md).
+Confirm integrated acceptance and selected current reviews, then perform the
+operations already authorized. Use native tools, authenticated `gh`/`glab` and
+existing project pipelines. Do not ask for another approval of unchanged conditions.
 
-For an authorized run use the installed plugin's absolute
-`tools/nightcrawler.py run <work>` or `resume <work>`. The controller validates,
-reviews, corrects and reaches the selected sink. Individual manual delivery remains
-available under the same agreement and evidence requirements.
+Reconcile existing or uncertain operations before retrying. Record actual remote,
+PR/deployment identities and observed results in `run.md`. Follow the agreed
+cross-repository ordering and provider protections. Wait through actual native
+facilities when external conditions remain.
 
-Record actual operations and results before reporting success. A worktree is
-temporary unless the user explicitly agreed otherwise. Explain requested versus
-attained destination, external conditions and cleanup in a short report.
+Reach the requested destination, not merely the nearest intermediate step. Clean
+owned temporary resources through [cleanup](../cleanup/SKILL.md), preserving useful
+unintegrated work. Report attained delivery and any pending obligation briefly.

@@ -1,21 +1,21 @@
 ---
 name: cleanup
-description: "Clean owned temporary resources and preview or apply retention of closed Nightcrawler records, preserving unintegrated work and pending obligations."
+description: "Clean owned temporary worktrees, processes and containers, preserving unfinished work and making retained resources visible."
 ---
 
 # Cleanup
 
-Use recorded resource ownership and the [execution contract](../../shared/execution-contract.md).
-Remove temporary worktrees, processes and other owned resources only when their
-useful work is preserved and the native safe-removal mechanism agrees. Never
-infer ownership from a similar name or delete unique/unintegrated changes.
+Read resource ownership in `run.md` and existing records. Inspect actual Git,
+native tasks and environments before removal. Remove only owned resources whose
+useful work is integrated or otherwise preserved, using normal safe-removal tools.
+Do not infer ownership from a name or force-remove uncommitted/unique work.
 
-Attempt cleanup on success, failure, cancellation and recovery. Record failures
-and retained paths so the user can understand what remains. Delivered work with
-cleanup pending is not fully closed.
+Attempt cleanup after success, failure, cancellation and recovery. Record failures
+and retained paths in the run note so the user knows what remains. A worktree is
+temporary unless explicitly agreed as a final destination.
 
-For retention, use `tools/nightcrawler.py prune <project>` to preview, then
-`--apply` under the saved policy. Default is 30 days after closure. Keep active or
-unshipped work, uncertain operations and pending cleanup regardless of age. Follow
-existing stricter retention rules. Do not delete project artifacts or delivery
-branches. No daemon or periodic schedule is implied by this skill.
+Apply the agreed retention policy to closed owned records, defaulting to 30 days
+when adopted. Preview candidates; preserve active/unshipped work, uncertain effects,
+pending cleanup, user artifacts and delivery branches. Do not remove legacy
+journal/evidence refs while an in-flight run still depends on them. Native schedules
+are disabled through their actual owning facility, not by deleting a note.

@@ -1,23 +1,21 @@
 ---
 name: pr-feedback
-description: "Follow an authorized PR through CI, reviewer feedback, corrections and delivery; persist external waits and revalidate new commits."
+description: "Follow an authorized PR through CI, reviewer feedback, corrections and delivery using native watchers and provider tools."
 ---
 
 # PR feedback
 
-Use the prepared provider, pinned code and [delivery contract](../../shared/delivery.md).
-The common runtime handles waits and delivery; do not build a second polling loop
-or interpret a session-start hook as a scheduler.
+Read the approved destination and [delivery guidance](../../shared/delivery.md).
+Use native provider tools or `gh`/`glab` to inspect the actual PR/head, checks,
+conversations and approvals. Reconcile existing progress before acting.
 
-Investigate failed checks and actionable feedback. Necessary in-scope corrections
-become small linked tickets in the existing run. Preserve IDs and resolution
-history; contest unsupported findings with a focused independent assessment.
+Investigate failed checks and necessary findings. In-scope fixes become small
+linked tickets through [implement](../implement/SKILL.md). Judge reviewer/bot claims
+on evidence, preserve finding IDs and verify fixes before authorized replies or
+thread resolution. Keep informative review separate from formal approval.
 
-Use short comms for authorized reviewer responses. Resolve threads only when the
-policy allows it and verification supports the fix. An informative review is not
-an automatic formal approval or request-changes. Respect explicit user direction
-and the existing provider/harness workflow.
-
-Use `tools/nightcrawler.py status <work>`, `run <work>` or scheduled `tick <work>`.
-Do not restart explicitly paused/cancelled work. Notify only for delivery,
-necessary human action or an unrecovered problem.
+Use native watchers, auto-merge, background tasks or scheduling for external waits.
+Record their actual identities, conditions and observed code in `run.md`. Revalidate
+affected conclusions on new commits. No bespoke polling runtime or session-start
+hook pretending to be a scheduler. Honor pause/cancel, keep idle model calls out
+of waits, and continue to the agreed destination when eligible.

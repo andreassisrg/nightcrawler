@@ -1,61 +1,39 @@
 ---
 name: setup
-description: "Fill reusable Git, capability, credential-reference, delivery and continuity gaps in the user's harness, reusing existing rules and saved answers."
+description: "Fill reusable Git, access, verification, delivery and continuity gaps in the user's existing harness, reusing saved answers."
 ---
 
 # Setup
 
-Complement the existing harness. Investigate its rules, repository conventions and
-available tools before asking about gaps. Reuse `.nightcrawler/setup.json` and the
-user's existing policies. Both turns consult this foundation. No model inventory
-or separate plugin-source trust policy belongs here.
+Complement the user's harness. Read existing project rules and saved
+`.nightcrawler/setup.md` or `setup.json` before asking. Reuse the existing format;
+keep one authoritative set of answers rather than creating both files.
 
-Use [git](git.md), [scope](scope.md) and [providers](providers.md) when relevant.
-Keep setup generic: Git/identity, scope, secure credential references, verification,
-delivery defaults, PR policy, continuity and cleanup. Never store credential values.
-Use native instruction/rule/hook mechanisms and preserve unrelated user settings.
-Propose concrete changes before writing when they introduce new standing authority.
-Do not request another confirmation for changes already explicitly authorized.
+Investigate Git/identity, scope, credential references, project checks, delivery
+preferences, PR policy, continuity and cleanup. Ask one meaningful missing decision
+at a time. Preserve unrelated settings and mandatory rules. Use [git](git.md),
+[scope](scope.md) and [providers](providers.md) only where relevant.
 
-Ask one meaningful decision at a time, recommending existing conventions. On a
-rerun, ask only what is missing or changing. Render owned sections idempotently;
-do not rewrite whole harness files or enforce one template when the native
-mechanism already represents the rule.
+Save useful reusable answers. Use native instruction/configuration mechanisms for
+settings that need enforcement. Models and their availability/selection are internal
+harness concerns; no user-maintained model inventory or extra source trust list.
+Never store credential values. Existing agreed capability use can proceed without
+repeated permission; access does not authorize unrelated operations.
 
-## PRs and delivery
+Dayshift always confirms the task's delivery and selected reviews. Distinguish
+saved preferences from mandatory limits. Formal PR approval defaults to `never`;
+`model` allows approval only with a positive evidenced conclusion under the user's
+workflow. Human-assessment notices do not override subsequent explicit user direction.
+Configure replies/thread resolution only when useful. See [delivery](../../shared/delivery.md).
 
-Store defaults and mandatory constraints separately. Dayshift always confirms the
-effective destination and applicable reviews, even with saved defaults. Existing
-mandatory policy cannot be weakened by a task-specific default; measurable policy
-layers can be resolved through `tools/policy.py`.
+Verify native workers can perform the approved edits/commands without routine
+prompts before declaring Nightshift ready. Use the user's authorized native
+auto-approval/full-edit mode; respect managed host restrictions. Avoid per-worktree
+allowlists and nested CLI workers.
 
-Formal PR approval has two modes: never (default), or approve when the model has a
-positive evidenced conclusion under the user's workflow; otherwise notify that a
-human assessment is needed. Respect explicit subsequent user direction and native
-provider rules. Configure authorized replies/thread resolution separately.
-
-## Capabilities and continuity
-
-Verify tools, identities, environments and required access in Dayshift using safe
-native operations. Existing access can be used when necessary for the task and
-agreed with the user; access alone is not authority for unrelated operations.
-Reuse secure authentication mechanisms and only required credentials.
-
-Prefer native background/scheduling facilities. If unavailable, propose the
-existing OS scheduler through `tools/scheduler.py` or explain session-open
-operation. Record actual mechanism results. Session-start hooks are not recurring
-schedulers. Never claim a Markdown configuration installed a schedule.
-
-## Feedback and cleanup
-
-See [feedback](../../shared/feedback.md). Recurring scans start disabled, with
-explicit frequency and report/fix mode when enabled. Saved standing correction
-policies define scope, allowed sinks, limits and the real authorization reference.
-Use the common coordinator for fixes. Harness feedback modifies only the user's
-harness, never plugin internals; plugin installation/removal follows existing
-source policy. Preserve opted-out history/source restrictions.
-
-Retention defaults to 30 days after closure; active/unshipped work, uncertain
-effects and cleanup obligations do not expire. Register temporary ownership and
-report any resources that could not be safely cleaned. A worktree is temporary,
-unless the user explicitly agrees to retain it as a destination.
+Use actual native background/scheduling facilities for continuity. Record task IDs
+and limitations. Without one, explain session-open execution; a hook or Markdown
+file does not install a timer. Feedback schedules start disabled; standing fix
+policies record scope, destination, limits and real authorization. See
+[feedback](../../shared/feedback.md). Preserve unfinished resources and make failed
+cleanup visible.

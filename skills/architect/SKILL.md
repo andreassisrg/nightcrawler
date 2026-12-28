@@ -34,4 +34,4 @@ Follow [planning.md](../../shared/planning.md) for the inputs, the subagent and 
 
 ## Shared planning contract
 
-This is a Dayshift analysis despite its compatibility path. Follow [planning.md](../../shared/planning.md). Distinguish required shared contracts from an adaptable technical approach. Reference stable PRD decision IDs instead of copying decisions into tickets or another document. Preserve established user decisions; recommendations and assumptions are not user approval. Investigate and resolve implementation-critical uncertainty before handoff. Prefer the smallest verifiable shared prerequisite enabling parallel vertical tickets.
+This is a Dayshift analysis. Follow [planning.md](../../shared/planning.md). Distinguish required shared contracts from an adaptable technical approach. Reference stable PRD decision IDs instead of copying decisions into tickets or another document. Preserve established user decisions; recommendations and assumptions are not user approval. Investigate and resolve implementation-critical uncertainty before handoff. Prefer the smallest verifiable shared prerequisite enabling parallel vertical tickets.

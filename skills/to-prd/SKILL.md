@@ -12,7 +12,7 @@ Synthesize the discussion and repository investigation; do not restart the inter
 3. Write the template below at the feature's `prd.md`, using [issue-tracker.md](../../shared/issue-tracker.md). Preserve stable identifiers on reruns. Creating a PRD establishes neither readiness nor execution authority.
 4. Use the PRD for shared decisions; tickets reference them. Include test seams and technical detail here when short; optional `architecture.md` references decisions rather than duplicating them.
 5. Link any temporary hotfix and its definitive fix/removal ticket. Preserve existing references; never delete an existing placeholder until its requirements and links have been transferred explicitly.
-6. Report the document and any remaining planning gaps. Delivery, review selection, limits, continuity and authorization belong in `run.json`, per [execution-contract.md](../../shared/execution-contract.md).
+6. Report the document and any remaining planning gaps. Delivery, review selection, limits, continuity and the real approval reference belong in `run.md`, per [execution-contract.md](../../shared/execution-contract.md).
 
 <prd-template>
 

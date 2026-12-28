@@ -1,6 +1,6 @@
 # Scope
 
-Read existing harness/project restrictions and saved `.nightcrawler/setup.json.scope`
+Read existing harness/project restrictions and saved Nightcrawler Setup scope
 answers before proposing changes. Save only relevant gaps the user accepts:
 
 | Field | Meaning |

@@ -1,14 +1,13 @@
 # Nightcrawler
 
-Plan with your agent, then let it implement, test, review and deliver within the
-scope you approve. Works with Claude Code and Codex.
+Plan together, then let your agent implement, test, review and deliver the work.
+Nightcrawler uses your harness's native agents and tools. Works with Claude Code
+and Codex.
 
 ## Install
 
-Requires Git, Bash, Python 3.9+ and an authenticated Claude Code or Codex CLI.
-Supports macOS and Linux; use WSL on Windows. No Python packages are needed.
-
-Clone the full repository so skills can access its shared files and tools:
+You need Git, Claude Code or Codex, and your project's normal development tools.
+The commands below work on macOS, Linux and WSL.
 
 ```sh
 git clone https://github.com/andreassisrg/nightcrawler.git "$HOME/.local/share/nightcrawler"
@@ -16,18 +15,21 @@ git clone https://github.com/andreassisrg/nightcrawler.git "$HOME/.local/share/n
 
 ### Claude Code
 
-From the project you want to work on, start Claude with the plugin loaded:
+From your project, start a session with the plugin loaded:
 
 ```sh
 claude --plugin-dir "$HOME/.local/share/nightcrawler"
 ```
 
-Use this flag each time you start a session with Nightcrawler.
-[Claude Code loading guide](https://code.claude.com/docs/en/plugins/create)
+For unattended execution, start with native automatic approvals:
+
+```sh
+claude --plugin-dir "$HOME/.local/share/nightcrawler" --permission-mode bypassPermissions
+```
 
 ### Codex
 
-Link the skills into your personal skills directory:
+Link the skills, then start a new Codex session in your project:
 
 ```sh
 mkdir -p "$HOME/.agents/skills"
@@ -36,34 +38,34 @@ for skill in "$HOME/.local/share/nightcrawler/skills/"*/; do
 done
 ```
 
-Start a new Codex session in your project. Select `nightcrawler-mode` with
-`/skills` or the `$` picker. [Codex skills guide](https://learn.chatgpt.com/docs/build-skills)
+Select `nightcrawler-mode` from `/skills` or the `$` picker. Use your harness's
+native automatic-approval/full-edit mode for the work you authorize.
 
 ## Setup and use
 
-In Claude Code, invoke `/nightcrawler:nightcrawler-mode`. In Codex, select
-`nightcrawler-mode`. Then describe what you need:
+In Claude Code, use `/nightcrawler:nightcrawler-mode`. In Codex, select
+`nightcrawler-mode`. Describe what you need:
 
-| Goal | Example request |
+| Goal | Request |
 |---|---|
-| Set up a project | “Set up Nightcrawler for this repository.” |
-| Build or fix something | “Add CSV export. Plan it with me and deliver a draft PR.” |
-| Review someone else's PR | “Review this PR without changing code. Keep the report local: URL.” |
+| Setup | “Set up Nightcrawler for this repository.” |
+| Build or fix | “Add CSV export. Plan it with me and deliver a draft PR.” |
+| Review a third-party PR | “Review this PR without changing code. Keep the report local: URL.” |
 | Catch up | “Where did we leave off?” |
+| Resume | “Continue from the saved checkpoint.” |
 
-The entry point routes automatically. Setup fills gaps in your existing harness
-and reuses saved answers about Git, tools, access and delivery preferences. Keep
-credentials in your existing secure authentication tools.
+The mode routes automatically. Setup fills gaps in your existing Git, tools,
+access and delivery configuration and reuses saved answers. Keep credentials in
+your existing authentication tools.
 
-For implementation, Nightcrawler investigates the project, maps scenarios and
-asks about decisions. Before execution, it confirms the plan, reviews and delivery
-destination. When ready, tell it:
+Dayshift investigates, maps scenarios and asks about decisions. It confirms the
+plan, reviews and delivery destination. Approve the agreement when ready:
 
 > I approve the plan and draft PR delivery. Start Nightshift.
 
-It then runs eligible tickets in parallel, tests, integrates, reviews, fixes
-necessary problems and delivers to the agreed destination. You can ask it to
-report progress, pause, resume or cancel.
+Nightshift uses native workers and parallel worktrees, integrates, reviews, fixes
+necessary problems and delivers. Ask naturally to check progress, pause, resume
+or cancel. Individual skills remain available.
 
 ```mermaid
 flowchart TD
@@ -71,24 +73,25 @@ flowchart TD
     B --> C[Setup when needed]
     C --> D[Dayshift: investigate and plan together]
     B --> D
-    D --> E[You approve the plan and delivery]
-    E --> F[Nightshift: parallel tickets and tests]
+    D --> E[You approve the agreement]
+    E --> F[Nightshift: native workers and parallel tickets]
     F --> G[Integrate and review the complete result]
     G -->|Necessary fixes| F
     G --> H[Deliver and clean temporary resources]
     B --> I[Third-party PR: review only]
     I --> J[Local report or authorized publication]
-    B --> K[Catch up on existing work]
+    B --> K[Catch up or resume existing work]
 ```
 
-Work is saved under the project's `.nightcrawler/` directory. Continuing after
-you close the session requires a running executor or a configured scheduler.
+Progress is saved under `.nightcrawler/`. Existing plans, approvals and worktrees
+can be resumed, including work from the former Python runtime. Continuing after
+closing the session requires a real native background executor or scheduler.
 
 ## Uninstall
 
 **Claude Code:** start future sessions without `--plugin-dir`.
 
-**Codex:** remove only the links pointing to this checkout, then restart Codex:
+**Codex:** remove this checkout's links, then restart Codex:
 
 ```sh
 for skill in "$HOME/.local/share/nightcrawler/skills/"*/; do
@@ -99,6 +102,5 @@ for skill in "$HOME/.local/share/nightcrawler/skills/"*/; do
 done
 ```
 
-You can then delete `$HOME/.local/share/nightcrawler`. Project records in
-`.nightcrawler/` remain. If you enabled recurring jobs, ask Nightcrawler to disable
-them before uninstalling.
+You can then delete `$HOME/.local/share/nightcrawler`. Project records remain.
+Disable any recurring tasks you enabled before uninstalling.

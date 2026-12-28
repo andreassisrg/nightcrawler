@@ -18,5 +18,5 @@ or materially expand the task. Address root causes and existing abstractions so
 changes feel foundational; preserve real compatibility requirements.
 
 Write short evidence-backed findings. Reporting grants no implementation authority.
-Standing correction policies can authorize planning and handoff to the same ticket
-coordinator. Reuse feedback identities rather than generating duplicate cards.
+Standing correction policies can authorize planning and handoff to the same native ticket
+workflow. Reuse feedback identities rather than generating duplicate cards.
