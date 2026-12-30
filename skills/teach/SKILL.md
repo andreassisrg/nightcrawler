@@ -1,6 +1,7 @@
 ---
 name: teach
 description: "Explain a body of work plainly so a person actually understands it. Runs the `how` and `why` skills and weaves what they find into one clear explanation. Use for 'teach me this', 'help me really understand X', 'explain this change or subsystem to me'."
+license: "MIT. Adapted from pstack, Copyright (c) 2026 Lauren Tan. See THIRD_PARTY_NOTICES.md."
 ---
 
 # Teach

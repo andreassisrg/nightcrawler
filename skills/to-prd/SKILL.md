@@ -1,6 +1,7 @@
 ---
 name: to-prd
 description: "Turn the current conversation into a product requirements document (prd.md) and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. Checks first whether the work needs a PRD, and links any hotfix in the same feature. Use after a grilling session, or for the real fix behind a hotfix."
+license: "MIT. Adapted from mattpocock/skills, Copyright (c) 2026 Matt Pocock. See THIRD_PARTY_NOTICES.md."
 ---
 
 # To PRD

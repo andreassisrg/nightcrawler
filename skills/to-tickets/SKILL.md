@@ -1,6 +1,7 @@
 ---
 name: to-tickets
 description: "Turn an established plan into small verifiable vertical tickets with real dependencies, a parallel frontier and useful checkpoints."
+license: "MIT. Adapted from mattpocock/skills, Copyright (c) 2026 Matt Pocock. See THIRD_PARTY_NOTICES.md."
 ---
 
 # To tickets

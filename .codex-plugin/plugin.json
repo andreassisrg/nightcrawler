@@ -1,12 +1,26 @@
 {
   "name": "nightcrawler",
-  "version": "0.4.0",
-  "description": "Plan, implement, review and deliver through native harness agents, with reusable engineering skills and checkpoints.",
+  "version": "0.4.1",
+  "description": "Plan, implement, review and deliver through native harness agents, with shared engineering principles, reusable skills and checkpoints.",
   "author": {
-    "name": "André Rodrigues"
+    "name": "André Rodrigues",
+    "url": "https://github.com/andreassisrg"
   },
   "homepage": "https://github.com/andreassisrg/nightcrawler",
   "repository": "https://github.com/andreassisrg/nightcrawler",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "workflow",
+    "tdd",
+    "code-review",
+    "refactoring",
+    "debugging",
+    "prd",
+    "hotfix",
+    "tickets",
+    "git"
+  ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Nightcrawler",
@@ -17,7 +31,14 @@
     "capabilities": [
       "Plan and implement software changes",
       "Review code for quality and risk",
+      "Debug and refactor existing code",
       "Set up project agent instructions"
+    ],
+    "websiteURL": "https://github.com/andreassisrg/nightcrawler",
+    "defaultPrompt": [
+      "Plan a feature with me and deliver a draft PR.",
+      "Review this PR and keep the report local.",
+      "Find the root cause of this bug."
     ]
   }
 }

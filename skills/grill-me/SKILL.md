@@ -1,6 +1,7 @@
 ---
 name: grill-me
 description: "Investigate and interview the user to resolve an engineering plan's scenarios, shared decisions, verification and autonomous delivery agreement."
+license: "MIT. Adapted from mattpocock/skills, Copyright (c) 2026 Matt Pocock. See THIRD_PARTY_NOTICES.md."
 ---
 
 # Grill me

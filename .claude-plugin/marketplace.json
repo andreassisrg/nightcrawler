@@ -1,0 +1,27 @@
+{
+  "name": "andreassisrg",
+  "description": "Engineering workflow plugins by André Rodrigues.",
+  "owner": {
+    "name": "André Rodrigues"
+  },
+  "plugins": [
+    {
+      "name": "nightcrawler",
+      "source": "./",
+      "description": "Plan, implement, review and deliver through native harness agents, with shared engineering principles, reusable skills and checkpoints.",
+      "category": "development",
+      "tags": [
+        "skills",
+        "workflow",
+        "tdd",
+        "code-review",
+        "refactoring",
+        "debugging",
+        "prd",
+        "hotfix",
+        "tickets",
+        "git"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 ---
 name: blast-radius
 description: "Investigate affected code, consumers, contracts, data and integrations during Dayshift; feed scenario coverage, dependencies and regression verification. Use for /blast-radius."
+license: "MIT. Adapted from pstack, Copyright (c) 2026 Lauren Tan. See THIRD_PARTY_NOTICES.md."
 ---
 
 # Blast radius

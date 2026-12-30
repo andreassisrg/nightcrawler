@@ -1,6 +1,7 @@
 ---
 name: catch-up
 description: "Explain actual work progress, decisions, external waits, delivery and pending cleanup from authoritative artifacts. Generates a short human view without another maintained status file. Use for /catch-up."
+license: "MIT. Adapted from pstack, Copyright (c) 2026 Lauren Tan. See THIRD_PARTY_NOTICES.md."
 ---
 
 # Catch up

@@ -1,6 +1,7 @@
 ---
 name: unslop
 description: Cut AI tells from any writing.
+license: "MIT. Adapted from pstack, Copyright (c) 2026 Lauren Tan. See THIRD_PARTY_NOTICES.md."
 ---
 
 # Unslop

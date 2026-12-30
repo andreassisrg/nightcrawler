@@ -41,6 +41,25 @@ class PackageTests(unittest.TestCase):
         self.skill.write_text(original + '\n[Guide](guide.md#gone)\n')
         self.assertTrue(any('broken local anchor' in error for error in package.check(self.root)))
 
+    def test_adapted_skill_must_keep_its_notice_and_full_license(self):
+        self.skill.write_text(self.skill.read_text().replace(
+            '\n---\n', '\nlicense: "MIT. See THIRD_PARTY_NOTICES.md."\n---\n', 1))
+        self.assertTrue(any('disagree' in error for error in package.check(self.root)))
+        notices = self.root / 'THIRD_PARTY_NOTICES.md'
+        table = '# Notices\n\n## Upstream\n\n| `skills/example/SKILL.md` | `example` | Copied |\n\n'
+        notices.write_text(table)
+        self.assertTrue(any('incomplete license' in error for error in package.check(self.root)))
+        notices.write_text(table + (ROOT / 'LICENSE').read_text())
+        self.assertEqual(package.check(self.root), [])
+        notices.write_text(notices.read_text().replace('skills/example/', 'skills/gone/'))
+        self.assertTrue(any('does not exist' in error for error in package.check(self.root)))
+
+    def test_marketplace_must_offer_the_plugin_from_the_root(self):
+        market = self.root / '.claude-plugin/marketplace.json'
+        for name, source, valid in (('fixture', './', True), ('other', './', False), ('fixture', './x', False)):
+            market.write_text(json.dumps({'plugins': [{'name': name, 'source': source}]}))
+            self.assertEqual(package.check(self.root) == [], valid)
+
     def test_shared_document_no_skill_links_to_is_reported(self):
         guide = self.root / 'shared/guides/data.md'
         guide.parent.mkdir(parents=True)

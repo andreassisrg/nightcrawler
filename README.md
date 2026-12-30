@@ -7,39 +7,50 @@ and Codex.
 ## Install
 
 You need Git, Claude Code or Codex, and your project's normal development tools.
-The commands below work on macOS, Linux and WSL.
-
-```sh
-git clone https://github.com/andreassisrg/nightcrawler.git "$HOME/.local/share/nightcrawler"
-```
 
 ### Claude Code
 
-From your project, start a session with the plugin loaded:
+Inside a session (Claude Code 2.1.275 or later):
+
+```text
+/plugin install nightcrawler --marketplace andreassisrg/nightcrawler
+```
+
+Or from the terminal:
 
 ```sh
-claude --plugin-dir "$HOME/.local/share/nightcrawler"
+claude plugin marketplace add andreassisrg/nightcrawler
+claude plugin install nightcrawler@andreassisrg
 ```
 
 For unattended execution, start with native automatic approvals:
 
 ```sh
-claude --plugin-dir "$HOME/.local/share/nightcrawler" --permission-mode bypassPermissions
+claude --permission-mode bypassPermissions
 ```
 
 ### Codex
 
-Link the skills, then start a new Codex session in your project:
-
 ```sh
-mkdir -p "$HOME/.agents/skills"
-for skill in "$HOME/.local/share/nightcrawler/skills/"*/; do
-  ln -s "${skill%/}" "$HOME/.agents/skills/nightcrawler-$(basename "$skill")"
-done
+codex plugin marketplace add andreassisrg/nightcrawler
+codex plugin add nightcrawler@andreassisrg
 ```
 
-Select `nightcrawler-mode` from `/skills` or the `$` picker. Use your harness's
-native automatic-approval/full-edit mode for the work you authorize.
+Start a new session, then select `nightcrawler-mode` from `/skills` or the `$` picker.
+Use your harness's native automatic-approval/full-edit mode for the work you authorize.
+If you linked the skills by hand before, [remove those links](#uninstall) to avoid
+seeing each skill twice.
+
+### From a local checkout
+
+To change the plugin or try unreleased work, clone it and load it in Claude Code directly:
+
+```sh
+git clone https://github.com/andreassisrg/nightcrawler.git "$HOME/.local/share/nightcrawler"
+claude --plugin-dir "$HOME/.local/share/nightcrawler"
+```
+
+In Codex, pass the checkout path to `codex plugin marketplace add` instead.
 
 ## Setup and use
 
@@ -101,9 +112,11 @@ behavior.
 
 ## Uninstall
 
-**Claude Code:** start future sessions without `--plugin-dir`.
+**Claude Code:** `claude plugin uninstall nightcrawler@andreassisrg`
 
-**Codex:** remove this checkout's links, then restart Codex:
+**Codex:** `codex plugin remove nightcrawler@andreassisrg`
+
+If you used the earlier manual installation in Codex, remove its links and restart Codex:
 
 ```sh
 for skill in "$HOME/.local/share/nightcrawler/skills/"*/; do
@@ -114,5 +127,15 @@ for skill in "$HOME/.local/share/nightcrawler/skills/"*/; do
 done
 ```
 
-You can then delete `$HOME/.local/share/nightcrawler`. Project records remain.
-Disable any recurring tasks you enabled before uninstalling.
+You can then delete any local checkout. Project records remain. Disable any recurring
+tasks you enabled before uninstalling.
+
+## License and credits
+
+Nightcrawler is available under the [MIT License](LICENSE).
+
+Several skills are copied or adapted from two MIT-licensed projects:
+[pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan and
+[Skills For Real Engineers](https://github.com/mattpocock/skills) by Matt Pocock.
+[Third-party notices](THIRD_PARTY_NOTICES.md) lists each file with its origin, copyright
+and license. Keep that file and `LICENSE` with any copy you distribute.

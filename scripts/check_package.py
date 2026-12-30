@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check plugin paths, skill identity and local Markdown links; never execute work."""
+"""Check plugin paths, skill identity, licensing and local links; never execute work."""
 import argparse
 import json
 from pathlib import Path
@@ -27,6 +27,46 @@ def anchors(text):
         heading = re.match(r'^#{1,6}\s+(.+?)\s*$', line)
         if heading:
             yield re.sub(r'[^\w\- ]', '', heading[1].lower()).replace(' ', '-')
+
+
+def check_marketplaces(root, name):
+    """Both marketplaces must offer this plugin from the repository root."""
+    for relative in ('.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json'):
+        path = root / relative
+        if not path.exists():
+            continue
+        try:
+            entries = json.loads(path.read_text())['plugins']
+            sources = [entry['source'] for entry in entries if entry['name'] == name]
+        except (ValueError, KeyError, TypeError) as error:
+            yield f'{relative}: invalid marketplace: {error!r}'
+            continue
+        paths = [source.get('path') if isinstance(source, dict) else source for source in sources]
+        if paths != ['./']:
+            yield f'{relative}: must list {name} once, from ./'
+
+
+def check_licensing(root, skills):
+    """Material from other projects must keep its origin, copyright and full license."""
+    notices = root / 'THIRD_PARTY_NOTICES.md'
+    text = notices.read_text() if notices.exists() else ''
+    listed = set(re.findall(r'^\| `([^`]+)` \|', text, re.M))
+    for relative in sorted(listed):
+        if not (root / relative).is_file():
+            yield f'{notices.name}: listed file does not exist: {relative}'
+    for section in re.split(r'^## ', text, flags=re.M)[1:]:
+        if not re.search(r'^\| `', section, re.M):
+            continue
+        required = ('Copyright (c)', 'Permission is hereby granted', 'above copyright notice',
+                    'THE SOFTWARE IS PROVIDED "AS IS"')
+        if any(part not in section for part in required):
+            yield f'{notices.name}: incomplete license text for {section.splitlines()[0]}'
+    for path in skills:
+        header = path.read_text().split('\n---', 1)[0]
+        folder = path.parent.relative_to(root).as_posix() + '/'
+        credited = 'THIRD_PARTY_NOTICES.md' in header
+        if credited != any(item.startswith(folder) for item in listed):
+            yield f'{path.relative_to(root)}: license header and {notices.name} disagree.'
 
 
 def check(root):
@@ -70,11 +110,15 @@ def check(root):
             if not any(skill.resolve().is_relative_to(directory) for directory in directories):
                 errors.append(f'{relative}: skill not exposed: {skill.parent.name}')
     if len(manifests) == 2:
-        for key in ('name', 'version'):
+        for key in ('name', 'version', 'license'):
             if manifests[0].get(key) != manifests[1].get(key):
                 errors.append(f'Plugin manifests disagree on {key}.')
+        if manifests[0].get('license') and not (root / 'LICENSE').is_file():
+            errors.append('Manifests declare a license but LICENSE is missing.')
+        errors.extend(check_marketplaces(root, manifests[0].get('name')))
+    errors.extend(check_licensing(root, skills))
     linked = set()
-    sources = [root / 'README.md', *(root / 'skills').rglob('*.md'), *(root / 'shared').rglob('*.md')]
+    sources = [root / 'README.md', root / 'THIRD_PARTY_NOTICES.md', *(root / 'skills').rglob('*.md'), *(root / 'shared').rglob('*.md')]
     for source in sources:
         if not source.exists():
             continue
@@ -82,7 +126,7 @@ def check(root):
             link, _, anchor = link.strip('<>').partition('#')
             if link and not re.match(r'^[a-z][a-z0-9+.-]*:', link, re.I):
                 target = source.parent / unquote(link)
-                if source.name != 'README.md' and target.resolve() != source.resolve():
+                if source.parent != root and target.resolve() != source.resolve():
                     linked.add(target.resolve())
                 if not target.exists():
                     errors.append(f'{source.relative_to(root)}: broken local link {link}')
@@ -102,7 +146,7 @@ def main():
     for error in errors:
         print(error)
     if not errors:
-        print('Plugin paths, skill identities and local links are valid.')
+        print('Plugin paths, skill identities and local links are valid; licensing is consistent.')
     return bool(errors)
 
 

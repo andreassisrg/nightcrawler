@@ -1,6 +1,7 @@
 ---
 name: code-review
 description: "Review pinned code along independent behavior and implementation axes, reporting only evidenced necessary defects. Supports third-party review-only work without implementation or implicit publication. Use for /code-review."
+license: "MIT. Adapted from mattpocock/skills, Copyright (c) 2026 Matt Pocock. See THIRD_PARTY_NOTICES.md."
 ---
 
 # Code review

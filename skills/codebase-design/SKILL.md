@@ -1,6 +1,7 @@
 ---
 name: codebase-design
 description: "Plan necessary modules, interfaces and test seams during Dayshift. Reference shared PRD decisions and create separate architecture detail only when useful. Use for /codebase-design."
+license: "MIT. Adapted from mattpocock/skills, Copyright (c) 2026 Matt Pocock. See THIRD_PARTY_NOTICES.md."
 ---
 
 # Codebase design

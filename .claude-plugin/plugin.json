@@ -1,13 +1,14 @@
 {
   "name": "nightcrawler",
-  "version": "0.4.0",
-  "description": "Plan, implement, review and deliver through native harness agents, with reusable engineering skills and checkpoints.",
+  "version": "0.4.1",
+  "description": "Plan, implement, review and deliver through native harness agents, with shared engineering principles, reusable skills and checkpoints.",
   "author": {
-    "name": "André Rodrigues"
+    "name": "André Rodrigues",
+    "url": "https://github.com/andreassisrg"
   },
   "homepage": "https://github.com/andreassisrg/nightcrawler",
   "repository": "https://github.com/andreassisrg/nightcrawler",
-  "skills": "./skills/",
+  "license": "MIT",
   "keywords": [
     "skills",
     "workflow",
@@ -17,5 +18,6 @@
     "hotfix",
     "tickets",
     "git"
-  ]
+  ],
+  "skills": "./skills/"
 }

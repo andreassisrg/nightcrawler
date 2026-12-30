@@ -1,6 +1,7 @@
 ---
 name: tdd
 description: "Build a ticket through meaningful red/green tests at existing seams, recording real verification and correcting defective tests against requirements."
+license: "MIT. Adapted from pstack, Copyright (c) 2026 Lauren Tan. See THIRD_PARTY_NOTICES.md."
 ---
 
 # TDD
