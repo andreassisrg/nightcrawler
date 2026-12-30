@@ -25,6 +25,10 @@ useful rationale. Distinguish facts, existing conventions and recommendations
 from user decisions. Reopen a decision when new facts change its basis; explain
 what changed. Do not copy the feature plan into a second personal-memory record.
 
+Challenge ambiguous terms and test each business rule with a concrete edge example,
+using the [domain guide](../../shared/guides/domain.md). When the code contradicts
+what the user describes, show the contradiction and ask which one is right.
+
 Map relevant main/alternative flows, invalid/empty/boundary inputs, ownership,
 permissions, data lifecycle/retention, contracts, provider limits, concurrency,
 failures/recovery, migration, observability and verification. Resolve identified

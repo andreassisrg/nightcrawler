@@ -14,6 +14,15 @@ preferences, PR policy, continuity and cleanup. Ask one meaningful missing decis
 at a time. Preserve unrelated settings and mandatory rules. Use [git](git.md),
 [scope](scope.md) and [providers](providers.md) only where relevant.
 
+Record a missing capability as an observation, with the date, what was tried and any
+alternative that works, not as a permanent limit. "No Docker" does not mean "no
+database": try a disposable service without root as described in
+[running checks](../../shared/review-process.md#running-checks-or-the-app). When a
+saved answer says something is unavailable, retry it before relying on it.
+
+Record where the project keeps its coding standards, glossary and decision records, if it
+has them. They take precedence over the plugin's [engineering principles](../../shared/engineering.md).
+
 Save useful reusable answers. Use native instruction/configuration mechanisms for
 settings that need enforcement. Models and their availability/selection are internal
 harness concerns; no user-maintained model inventory or extra source trust list.

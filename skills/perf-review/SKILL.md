@@ -7,7 +7,7 @@ description: "Review a change for performance and cost at the load it will reall
 
 Find what will make this change slow or expensive at the load it will actually get. Scale decides what matters: a loop over ten items is fine, and the same loop over every row of a growing table is not. A finding that saves microseconds nobody notices costs a full `tdd` and `implement` round for nothing.
 
-Follow [review-process.md](../../shared/review-process.md). Return the report to the main agent (optional file `review/perf-review.md`), with findings numbered `P1`, `P2`. When the brief's measurements need the app or a database running, follow _When the review runs the app_ as well. The brief:
+Read the [data guide](../../shared/guides/data.md) when the change touches storage, queues, caches or providers. Follow [review-process.md](../../shared/review-process.md). Return the report to the main agent (optional file `review/perf-review.md`), with findings numbered `P1`, `P2`. When the brief's measurements need the app or a database running, follow _When the review runs the app_ as well. The brief:
 
 > First settle the scale: requests per second, rows, items per request, payload sizes, how often each changed path runs. Take it from the PRD's non-functional requirements, `architecture.md`, documented budgets (SLOs, bundle limits), and what the code and schema show. Write the numbers you used, marked **verified** or **assumed**, in the summary paragraph.
 >

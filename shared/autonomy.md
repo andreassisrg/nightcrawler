@@ -22,7 +22,9 @@ models proportionally to the work, and keep tickets small enough for their worke
 This also applies to follow-up fixes, CI repairs and later scope additions. Their
 size alone does not justify silently taking implementation back into the main agent.
 
-Leave related code cleaner through small cohesive improvements. Build changes as
+Judge engineering choices by the [engineering principles](engineering.md), below the
+project's own rules. Leave related code cleaner through small cohesive improvements,
+committed apart from behavior changes. Build changes as
 part of the product's foundation; respect real compatibility/migration needs.
 Do not materially expand a feature to chase unrelated cleanup. Emergency
 mitigations name their definitive follow-up and removal condition.

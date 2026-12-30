@@ -16,6 +16,10 @@ need separate worktrees and verified integration. Shared prerequisites should be
 small useful deliveries, not horizontal scaffolding created merely for concurrency.
 Adapt ticket size to the workers offered by the harness; model choice stays internal.
 
+Keep refactoring and behavior in separate tickets when the refactoring stands on its
+own; otherwise require separate commits. Follow the
+[refactoring steps](../../shared/guides/code.md#refactoring).
+
 For wide mechanical refactors that cannot land vertically, use expand–contract:
 add the compatible form, migrate callers in independently verifiable batches, then
 remove the old form. An inseparable change may share an integration branch with
@@ -32,6 +36,7 @@ Use this local shape when no tracker convention already fits:
 ## Context
 - User stories/scenarios: <references or locally described cases>.
 - Shared decisions: <references where applicable>.
+- Guides: <only those needed: code, domain, patterns, data>.
 - Blocked by: <ticket IDs or none>.
 - Repository: <only when needed to disambiguate a multi-repo workspace>.
 

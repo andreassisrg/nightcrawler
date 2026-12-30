@@ -8,7 +8,9 @@ through its native task result. Use an axis file only when useful.
 # Review: <work or PR>
 
 - Reviewed: <repository, base and full head SHA/local snapshot>.
-- Coverage: <axes, requirements, actual checks and limitations>.
+- Coverage: <axes, requirements, actual checks and limitations; changed code read in full, sampled or unread>.
+- Unverified: <skipped tests and behavior never run against a real service, with what was tried>.
+- Prior findings: <known findings from PR threads and earlier reports, with current status>.
 - Reviewers: <native context references or independence limitation>.
 - Final applicability: <final code identity; affected conclusions rechecked and why others still apply>.
 
@@ -22,7 +24,9 @@ through its native task result. Use an axis file only when useful.
 ```
 
 With no necessary findings write `No problems found.` No speculative backlog is
-required. Optional suggestions appear only when requested and do not block delivery.
+required. Optional suggestions appear only when requested and do not block delivery,
+except [maintainability findings](review-process.md#maintainability-findings) with a
+concrete consequence, which are marked optional.
 Preserve B/I/S/P/Q/A IDs and C for external feedback. Verify a resolution instead
 of accepting an implementer's claim. Keep old formats readable; no schema migration
 or duplicate test/checkpoint record is required.

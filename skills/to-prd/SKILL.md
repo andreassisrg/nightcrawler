@@ -31,6 +31,13 @@ Synthesize the discussion and repository investigation; do not restart the inter
 US1. As an <actor>, I want <behavior>, so that <benefit>.
 US2. ...
 
+## Language and Rules
+
+<Only for features with business rules. Terms with one meaning each, invariants as
+sentences with their guardian, lifecycle states and transitions, and the owner of each
+piece of data. Link the project's glossary instead of copying it. See the
+[domain guide](../../shared/guides/domain.md).>
+
 ## Scenarios and Acceptance
 
 | ID | Stories | Condition / action | Expected result | Verification |

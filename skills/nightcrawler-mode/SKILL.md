@@ -7,13 +7,16 @@ description: "Route engineering requests into planning, autonomous implementatio
 
 Own the workflow in this conversation. Read relevant project/harness rules, saved
 Setup and existing work. Load only the skills needed for the requested outcome.
-Follow [autonomy](../../shared/autonomy.md) and [native orchestration](../../shared/execution-contract.md).
+Follow [autonomy](../../shared/autonomy.md) and [native orchestration](../../shared/execution-contract.md). Plan, build and review by the
+[engineering principles](../../shared/engineering.md).
 
 | Request | Route |
 |---|---|
 | Missing reusable setup | [setup](../setup/SKILL.md), then continue the original request |
 | Feature or definitive fix | [grill-me](../grill-me/SKILL.md), then [to-prd](../to-prd/SKILL.md)/[to-tickets](../to-tickets/SKILL.md) as warranted |
 | Urgent temporary mitigation | [to-hotfix](../to-hotfix/SKILL.md) |
+| Broken, slow or intermittent behavior | [debug](../debug/SKILL.md), then the fix route when requested |
+| Restructure without behavior change | [refactor](../refactor/SKILL.md) |
 | Shared design/impact | [blast-radius](../blast-radius/SKILL.md), [architect](../architect/SKILL.md), [codebase-design](../codebase-design/SKILL.md) as needed |
 | Approved implementation or resume | [implement](../implement/SKILL.md), then selected reviews and [deliver](../deliver/SKILL.md) |
 | Someone else's PR | [code-review](../code-review/SKILL.md) and applicable axes, review-only |

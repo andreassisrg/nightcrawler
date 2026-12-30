@@ -27,6 +27,12 @@ When CI is a delivery condition, observe the required workflows and jobs for the
 delivered commit. A build, earlier green run or partial matrix is not equivalent.
 Separate code completion from pending CI and state unverified or unsupported
 scenarios explicitly rather than claiming the whole feature was verified.
+Before publishing, compare each statement in the PR description with the final
+code. Verification done before later commits applies only to what those commits left
+untouched. "Every finding is fixed" requires a status for every known finding,
+including ones from earlier sessions. List open defects and unverified behavior.
+Before a deployment, fetch the deployment repository and check the new version's
+pending migrations and required settings in the target environment.
 For a PR destination, check its actual draft/open state against the agreement;
 the existence of a PR alone does not prove that destination was reached.
 

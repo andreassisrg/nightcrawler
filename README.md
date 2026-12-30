@@ -87,6 +87,18 @@ Progress is saved under `.nightcrawler/`. Existing plans, approvals and worktree
 can be resumed, including work from the former Python runtime. Continuing after
 closing the session requires a real native background executor or scheduler.
 
+## Engineering principles
+
+Planning, implementation and review share one set of
+[engineering principles](shared/engineering.md), adapted from established books on
+refactoring, clean code, design patterns, domain-driven design and data systems.
+Short guides cover [code](shared/guides/code.md), [domain](shared/guides/domain.md),
+[patterns](shared/guides/patterns.md) and [data](shared/guides/data.md); each worker
+reads only those its ticket needs. Your project's own rules always come first.
+
+Use `debug` to find a root cause and `refactor` to improve structure without changing
+behavior.
+
 ## Uninstall
 
 **Claude Code:** start future sessions without `--plugin-dir`.

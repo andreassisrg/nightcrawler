@@ -20,6 +20,15 @@ Use these only where they add value. Short results belong in the PRD; create
 `architecture.md` only when detail warrants separation. Pass relevant pointers to
 workers rather than the whole conversation.
 
+Read the [engineering principles](engineering.md) and the guides they select. Settle
+in the PRD the terms, invariants and their guardians, data ownership, consistency
+needs and expected load that the feature depends on. When existing structure resists
+the change, plan the preparatory refactoring as its own first ticket.
+
+Use [defect-checks.md](defect-checks.md) to find missing scenarios while planning.
+Write the ones that apply into the acceptance criteria, naming the sibling routes,
+concurrent writers, return paths and provider budgets involved.
+
 Prepare small verifiable vertical tickets with genuine blockers. Seek a parallel
 frontier without inventing independence or forcing horizontal slices. Include
 normal and failure/recovery behavior and usable verification commands. Identify

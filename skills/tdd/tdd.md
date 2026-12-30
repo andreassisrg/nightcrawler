@@ -1,8 +1,8 @@
 # Test-Driven Development
 
-Shared by the [`tdd`](SKILL.md) and [`implement`](../implement/SKILL.md) skills. The loop splits the cycle in two: a `tdd` worker does the red half (steps 1–4) for a whole unit, then an `implement` worker with a fresh context does the green half (steps 5–8) against those tests.
+Shared by the [`tdd`](SKILL.md) and [`implement`](../implement/SKILL.md) skills. One worker runs the whole cycle for its ticket, one behavior at a time. When a worker is assigned only the tests, it stops after a verified red and hands over; it still writes only the tests the ticket needs.
 
-Use the red → green cycle to implement features and fix bugs through focused, meaningful tests. Tests should document expected behavior, catch regressions, and remain useful as the implementation evolves.
+Use the red → green → refactor cycle to implement features and fix bugs through focused, meaningful tests. Tests should document expected behavior, catch regressions, and remain useful as the implementation evolves.
 
 TDD should be pragmatic, not ceremonial. Prefer tests that provide meaningful confidence without introducing unnecessary infrastructure, complexity, or maintenance overhead.
 
@@ -14,8 +14,9 @@ TDD should be pragmatic, not ceremonial. Prefer tests that provide meaningful co
 4. **Run the test.** Confirm it fails for the intended reason. If it passes or fails for an unrelated reason, investigate before proceeding.
 5. **Implement the minimum change.** Write only enough production code to satisfy the current test while preserving existing contracts.
 6. **Run the test again.** Confirm the new test passes and that relevant existing tests remain green.
-7. **Repeat.** Move to the next behavior or scenario, following another red → green cycle.
-8. **Validate the result.** Run relevant nearby checks and review the changes for regressions and unnecessary complexity.
+7. **Refactor while green.** Remove duplicated knowledge and unclear names the last step left, without adding behavior. Skip this when nothing needs it. Follow the [refactoring steps](../../shared/guides/code.md#refactoring).
+8. **Repeat.** Move to the next behavior or scenario. Let what the last cycle taught you shape the next test.
+9. **Validate the result.** Run relevant nearby checks and review the changes for regressions and unnecessary complexity.
 
 ## What Makes a Good Test
 
@@ -44,11 +45,11 @@ A unit is already one vertical slice, sized for one context. Within it:
 
 - Write one focused test per behavior the unit asks for, and no more: no tests for behavior the unit doesn't mention.
 - Read the code the behavior will live in before writing its tests, so each test calls the interface the implementation will actually have.
-- The `implement` worker turns the tests green one at a time, running each before and after its change.
+- Do not write every test first. Turn each one green before writing the next.
 
 Do not anticipate future requirements or implement unrelated behavior.
 
-Refactoring should remain separate from the red → green cycle. Once the required behavior is implemented and validated, perform necessary cleanup without changing the scope of the feature or bug fix.
+Never refactor while a test is red, and never add behavior while refactoring. Keep cleanup inside the scope of the feature or bug fix.
 
 ## When Testing Is Impractical
 
@@ -72,6 +73,8 @@ Prefer no new test over a bad test. If a failing-before test cannot be demonstra
 - Never change tests merely to accommodate an incorrect implementation.
 - Never weaken existing assertions unless the expected behavior has genuinely changed.
 - Avoid testing private methods, internal collaborators, or implementation-specific details.
+- Mock only at boundaries you own, such as your adapter over a provider. Take a fake's behavior from a recorded response, the provider's documentation or a contract test run against both.
+- Break the production code on purpose once when a test's value is in doubt. If it stays green, it proves nothing.
 - Avoid excessive mocking, especially when it makes the test independent of the actual behavior being verified.
 - Keep changes and fixtures proportional to the scope of the feature or bug.
 - Do not introduce speculative abstractions or additional coverage unrelated to the current change.

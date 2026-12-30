@@ -42,6 +42,26 @@ credential values. Model availability/selection is handled internally through th
 harness; use offered models suited to the ticket and its context, without asking
 the user to maintain a catalog or guessing unavailable model IDs.
 
+## Brief every worker
+
+A worker starts without this conversation and without the plugin's instructions.
+Paraphrasing a skill in the prompt loses its checks. Every implementer and reviewer
+brief therefore contains:
+
+- The absolute paths of the instructions to read first, resolved from the plugin
+  folder, not relative links. Implementers get `skills/implement/worker.md`.
+  Reviewers get their axis `SKILL.md` and `shared/review-process.md`. Ask the worker
+  to name the files it read in its result; send it back if it skipped them.
+- `shared/engineering.md` plus only the guides this work needs, by absolute path. The
+  ticket names them; choose them from the table in that file when it does not.
+- The ticket or pinned target, relevant decisions, project rules, worktree and limits.
+- Environment facts with their source and date. Pass "not found on PATH" as exactly
+  that, never as "unavailable, skip those tests"; see
+  [running checks](review-process.md#running-checks-or-the-app).
+- The memory and concurrency limits for heavy commands.
+
+Focus hints are welcome, but say they do not limit the review.
+
 ## Execute continuously
 
 1. Read the approved plan and ticket dependencies. Maintain the current frontier
@@ -58,7 +78,9 @@ the user to maintain a catalog or guessing unavailable model IDs.
 4. Integrate verified results serially with normal Git tools. Check affected
    interactions before marking a ticket done and releasing its dependents. Start
    newly unblocked workers immediately; an unrelated blocked ticket need not stop
-   the others. Per-ticket review is proportional to risk.
+   the others. Per-ticket review is proportional to risk. A ticket that changes
+   concurrency, transactions, stored data, money, permissions or a shared contract
+   gets an independent review before its dependents build on it.
 5. At the end, run independent selected reviews over the complete integrated PRD.
    Necessary in-scope fixes become linked tickets and return through the same
    loop. A clean review is valid. Recheck fixes and affected regressions.
@@ -70,6 +92,24 @@ Nightshift operations. Resolve that during Dayshift; do not start workers that
 cannot write, or invent per-worktree allowlists after execution begins. Respect
 managed host restrictions. No mandatory JSON worker-report format is needed.
 A worker returns its ticket/branch, checks, outcome and any real blocker.
+
+A fix that changes a deadline, queue, lock, retry or shared budget is a design
+change. Before ticketing it, write down the rules it must hold together: largest
+input, smallest budget, fairness between tenants, several replicas, cancellation
+and shutdown. Group findings that share those rules into one design instead of
+patching each round's symptom. If a re-review finds a new defect of the same kind
+in the fix, or three fixes of one problem fail, revisit the design before opening
+another ticket.
+
+Heavy tests, load simulations and parallel workers share one machine. Check free
+memory first, run them under a hard limit where the system supports one (for example
+`systemd-run --user --scope -p MemoryMax=... -p MemorySwapMax=0`), and count all
+concurrent workers against the same total. Split long suites into shards that run
+together inside that limit. Rerun a flaky test alone before repeating whole suites.
+
+Temporary folders can disappear in a crash. After each verified ticket and each
+integration, keep the commits on a named local branch, and keep findings and needed
+evidence under `.nightcrawler/`, not only in a scratch folder.
 
 Tests are evidence, not immutable instructions. Correct defective assertions,
 fixtures or flaky comparisons against the approved behavior; explain the reason

@@ -31,6 +31,13 @@ Follow [planning.md](../../shared/planning.md) for the inputs, the subagent and 
 >
 > End with `### Seams for tests`: a short list of the interfaces `tdd` should test through, the fewer the better.
 
+## Principles
+
+Apply E1 to E6 of the [engineering principles](../../shared/engineering.md) and take the
+names from the project's [domain language](../../shared/guides/domain.md). Check a proposed
+pattern against the [pattern guide](../../shared/guides/patterns.md). Give the subagent the
+absolute paths.
+
 ## Shared planning contract
 
 This is a Dayshift analysis. Follow [planning.md](../../shared/planning.md). Distinguish required shared contracts from an adaptable technical approach. Reference stable PRD decision IDs instead of copying decisions into tickets or another document. Preserve established user decisions; recommendations and assumptions are not user approval. Investigate and resolve implementation-critical uncertainty before handoff. Prefer the smallest verifiable shared prerequisite enabling parallel vertical tickets.

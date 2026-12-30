@@ -22,6 +22,13 @@ def prose(text):
             yield line
 
 
+def anchors(text):
+    for line in prose(text):
+        heading = re.match(r'^#{1,6}\s+(.+?)\s*$', line)
+        if heading:
+            yield re.sub(r'[^\w\- ]', '', heading[1].lower()).replace(' ', '-')
+
+
 def check(root):
     root = Path(root).resolve()
     errors, names = [], set()
@@ -66,15 +73,24 @@ def check(root):
         for key in ('name', 'version'):
             if manifests[0].get(key) != manifests[1].get(key):
                 errors.append(f'Plugin manifests disagree on {key}.')
+    linked = set()
     sources = [root / 'README.md', *(root / 'skills').rglob('*.md'), *(root / 'shared').rglob('*.md')]
     for source in sources:
         if not source.exists():
             continue
         for link in re.findall(r'\]\(([^)]+)\)', '\n'.join(prose(source.read_text()))):
-            link = link.strip('<>').partition('#')[0]
+            link, _, anchor = link.strip('<>').partition('#')
             if link and not re.match(r'^[a-z][a-z0-9+.-]*:', link, re.I):
-                if not (source.parent / unquote(link)).exists():
+                target = source.parent / unquote(link)
+                if source.name != 'README.md' and target.resolve() != source.resolve():
+                    linked.add(target.resolve())
+                if not target.exists():
                     errors.append(f'{source.relative_to(root)}: broken local link {link}')
+                elif anchor and target.suffix == '.md' and anchor not in anchors(target.read_text()):
+                    errors.append(f'{source.relative_to(root)}: broken local anchor {link}#{anchor}')
+    for path in sorted((root / 'shared').rglob('*.md')):
+        if path.resolve() not in linked:
+            errors.append(f'{path.relative_to(root)}: not linked from any skill or shared document.')
     return errors
 
 

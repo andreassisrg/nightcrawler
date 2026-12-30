@@ -32,6 +32,16 @@ Follow [planning.md](../../shared/planning.md) for the inputs, the subagent and 
 >
 > End with `### Not doing`: what you chose to leave out (a cache, a queue, a new database or provider, a new service, an abstraction with one caller), each with the signal that would justify adding it later.
 
+## Principles
+
+Apply the [engineering principles](../../shared/engineering.md). Use the
+[domain guide](../../shared/guides/domain.md) for boundaries and ownership, the
+[data guide](../../shared/guides/data.md) for consistency, messages, failure and rollout,
+and the [pattern guide](../../shared/guides/patterns.md) before naming a pattern. Give the
+subagent their absolute paths. State each decision's load and consistency assumptions as
+verified or assumed. For a decision that is hard to reverse, surprising to a later reader
+and a real trade-off, add a record to the project's decision log when it keeps one.
+
 ## Shared planning contract
 
 This is a Dayshift analysis. Follow [planning.md](../../shared/planning.md). Distinguish required shared contracts from an adaptable technical approach. Reference stable PRD decision IDs instead of copying decisions into tickets or another document. Preserve established user decisions; recommendations and assumptions are not user approval. Investigate and resolve implementation-critical uncertainty before handoff. Prefer the smallest verifiable shared prerequisite enabling parallel vertical tickets.

@@ -32,6 +32,23 @@ class PackageTests(unittest.TestCase):
         self.skill.write_text(self.skill.read_text() + '\n[Guide](missing.md)\n')
         self.assertTrue(any('broken local link' in error for error in package.check(self.root)))
 
+    def test_missing_section_in_a_linked_file_is_reported(self):
+        guide = self.skill.parent / 'guide.md'
+        guide.write_text('# Guide\n\n## Running checks, or the app\n')
+        original = self.skill.read_text()
+        self.skill.write_text(original + '\n[Guide](guide.md#running-checks-or-the-app)\n')
+        self.assertEqual(package.check(self.root), [])
+        self.skill.write_text(original + '\n[Guide](guide.md#gone)\n')
+        self.assertTrue(any('broken local anchor' in error for error in package.check(self.root)))
+
+    def test_shared_document_no_skill_links_to_is_reported(self):
+        guide = self.root / 'shared/guides/data.md'
+        guide.parent.mkdir(parents=True)
+        guide.write_text('# Data\n')
+        self.assertTrue(any('not linked from any skill' in error for error in package.check(self.root)))
+        self.skill.write_text(self.skill.read_text() + '\n[Data](../../shared/guides/data.md)\n')
+        self.assertEqual(package.check(self.root), [])
+
     def test_code_examples_are_not_treated_as_links(self):
         self.skill.write_text(self.skill.read_text() + '\n```markdown\n[Example](not-a-file.md)\n```\n')
         self.assertEqual(package.check(self.root), [])

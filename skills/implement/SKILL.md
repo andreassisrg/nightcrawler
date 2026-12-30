@@ -9,7 +9,9 @@ Own execution through the [native workflow](../../shared/execution-contract.md).
 Read the approved agreement, PRD and ticket graph. With no prepared work, use
 [to-tickets](../to-tickets/SKILL.md); resolve only genuinely missing planning or authority.
 
-Use fresh native implementers, each assigned [worker.md](worker.md), one eligible
+Use fresh native implementers, each briefed with the absolute path of
+[worker.md](worker.md) as described in
+[Brief every worker](../../shared/execution-contract.md#brief-every-worker), one eligible
 ticket, relevant decision pointers and an isolated worktree based on the integration
 branch. Prefer parallel frontier work and background native tasks. Reuse existing
 owned worktrees with unfinished work. Choose available models internally and keep
